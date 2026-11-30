@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Button } from "./Button";
+import { Button } from "../Button";
 import gradientCard from "@/assets/gradient-card.jpg";
 import photo from "@/assets/photo.png";
 

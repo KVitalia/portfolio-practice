@@ -1,4 +1,4 @@
-import { WorkCard } from "./WorkCard";
+import { WorkCard } from "../WorkCard";
 import cover from "@/assets/work-card-cover.png";
 
 type CaseItem = {
@@ -33,25 +33,27 @@ const cases: CaseItem[] = [
   },
 ];
 
-export function Cases() {
+export function Works() {
   return (
-    <section id="works" className="flex w-full flex-col gap-8 px-6 py-16 sm:px-8">
-      <h2 className="text-display text-ink">Cases</h2>
+    <section id="works" className="w-full px-6 md:px-8">
+      <div className="mx-auto flex w-full max-w-page flex-col gap-8">
+        <h2 className="text-display text-ink">Works</h2>
 
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {cases.map((item) => (
-          <WorkCard
-            key={item.number}
-            href="#"
-            number={item.number}
-            title={item.title}
-            summary={item.summary}
-            role={item.role}
-            achieved={item.achieved}
-            image={cover}
-            imageAlt={`Cover picture of ${item.title}`}
-          />
-        ))}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {cases.map((item) => (
+            <WorkCard
+              key={item.number}
+              href="#"
+              number={item.number}
+              title={item.title}
+              summary={item.summary}
+              role={item.role}
+              achieved={item.achieved}
+              image={cover}
+              imageAlt={`Cover picture of ${item.title}`}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

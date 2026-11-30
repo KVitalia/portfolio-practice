@@ -54,6 +54,10 @@
   /* Max widths: caps an element's width on wide (desktop) screens */
   --max-width-field: 35rem; /* 560px */
   --max-width-card: 25rem; /* 400px */
+
+  /* Page layout only, not components: shared content width and the vertical gap between page sections */
+  --container-page: 77.5rem; /* 1240px */
+  --spacing-section: 6.25rem; /* 100px */
 }
 
 body {

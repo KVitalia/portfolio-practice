@@ -27,8 +27,8 @@ Texts are reproduced unchanged from the lesson‑7 solutions.
 - **1024:** Like 768.
 - **1440:** Like 768.
 
-### 4. Works / Cases — id: `works`
-**Content:** Section heading "Cases" + 3 WorkCards (number, project name, picture, description/role/achieved).
+### 4. Works — id: `works`
+**Content:** Section heading "Works" + 3 WorkCards (number, project name, picture, description/role/achieved).
 - **375:** Cards stacked one under another. Each card's text block is 274px wide. (Pagination chevron deferred — not needed now.)
 - **768:** Same as 375 (stacked).
 - **1024:** Three cards in a row, fixed card size.
@@ -52,7 +52,7 @@ Texts are reproduced unchanged from the lesson‑7 solutions.
 - **1024:** Same as 768.
 - **1440:** Same as 768/1024.
 
-**General rules (whole page):** breakpoints scale smoothly between 375/768/1024/1440, snapping to the nearest defined one off-grid. Side margins / inter-section padding: TBD. Nav stretches full width with side margins. Max-width-container-vs-full-width for other sections: TBD, except Cases cards (fixed-size at 1024/1440) and the Contact form (centered in the shared max-width container).
+**General rules (whole page):** breakpoints scale smoothly between 375/768/1024/1440, snapping to the nearest defined one off-grid. Side margins / inter-section padding: TBD. Nav stretches full width with side margins. Max-width-container-vs-full-width for other sections: TBD, except Works cards (fixed-size at 1024/1440) and the Contact form (centered in the shared max-width container).
 
 ## Part 2 — System mapping (Plan + CLAUDE.md + Storybook)
 
@@ -63,7 +63,7 @@ Texts are reproduced unchanged from the lesson‑7 solutions.
 | 1 | Header / Navigation | [Navigation.tsx](../src/components/Navigation.tsx), [Button.tsx](../src/components/Button.tsx) (`secondary`), plain `<Link>` for logo (bespoke, not a system component) | Navigation component has no "shrink/wrap long logo name" behavior — that's Header's own job, and Header currently uses only fixed `text-lead`/`sm:text-heading`/`lg:text-display` steps, not a shrink-to-fit rule. |
 | 2 | Hero | [Button.tsx](../src/components/Button.tsx) (`secondary`), raw `<Image>`/`<h1>`/`<p>` (page layout, fine per CLAUDE) | No fluid-typography mechanism exists in the token system (`@theme` only defines discrete `text-heading`/`text-display` steps) to satisfy "title shrinks so full text is always visible, no truncation" at 375. The 1024 "gap scales down proportionally" also has no concrete token/value. |
 | 3 | About | None dedicated — would reuse plain text tokens (`text-body`/`text-lead`); no "profile" component exists | No visual/photo is mentioned in the lesson‑7 text, but the Plan's About *page* spec calls for a photo. Unclear whether this Home teaser needs an image at all. |
-| 4 | Works / Cases | [WorkCard.tsx](../src/components/WorkCard.tsx) × 3 | The lesson‑7 spec's "274px" text-block width is an arbitrary pixel value — CLAUDE.md prohibits bracket/arbitrary values and this doesn't match any spacing or max-width token. |
+| 4 | Works | [WorkCard.tsx](../src/components/WorkCard.tsx) × 3 | The lesson‑7 spec's "274px" text-block width is an arbitrary pixel value — CLAUDE.md prohibits bracket/arbitrary values and this doesn't match any spacing or max-width token. |
 | 5 | Services | None dedicated — plain text tokens only | Lesson‑7 text is one flowing paragraph; the Plan's Services *page* spec frames the offering as 4 discrete items (landing page, full website, UX flow, ongoing partnership). No component exists for either shape. |
 | 6 | Contact form | [FormField.tsx](../src/components/FormField.tsx) × 3, [Button.tsx](../src/components/Button.tsx) (`main`, submit) | Matches the system well. Missing lines (e.g. response-time line) to be added later. |
 | 7 | Footer | Plain `<a>` tags (page layout, fine per CLAUDE) | Resume link is `href="#"` (placeholder); LinkedIn/Behance point to generic domains, not real profile URLs. |

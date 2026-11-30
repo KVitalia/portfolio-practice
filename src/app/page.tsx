@@ -1,15 +1,19 @@
-import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
-import { Cases } from "@/components/Cases";
-import { Contacts } from "@/components/Contacts";
-import { Footer } from "@/components/Footer";
+import { Header } from "@/components/sections/Header";
+import { Hero } from "@/components/sections/Hero";
+import { About } from "@/components/sections/About";
+import { Works } from "@/components/sections/Works";
+import { Services } from "@/components/sections/Services";
+import { Contacts } from "@/components/sections/Contacts";
+import { Footer } from "@/components/sections/Footer";
 
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col">
+    <main className="flex flex-1 flex-col gap-section">
       <Header />
       <Hero />
-      <Cases />
+      <About />
+      <Works />
+      <Services />
       <Contacts />
       <Footer />
     </main>
