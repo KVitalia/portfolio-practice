@@ -28,12 +28,24 @@ I research how customers choose a small business, then structure the website's c
 
 ## 3. Home page blocks, in order
 
-1. **Hero** — a bold, large headline stating what you do (not just a job title), paired with the one-sentence positioning underneath. Optionally, one or two key words in the headline carry a hover note explaining what you mean by them (the Chaachie Designs touch) — this needs you to pick which words and what the note says.
-2. **Short intro paragraph** — a few sentences, Matt Fredette-style: who you are and the throughline in your work (researching how people decide, then designing around it), stated plainly rather than sold.
-3. **Featured work** — preview cards for your 3–4 projects, each with a one-line hook of what was solved, linking to its full case study.
-4. **Services (optional)** — structured the way olhalazarieva.com does it: a short, scannable list of what you do (e.g. research, UX flows, UI design, dashboards) rather than a paragraph.
-5. **About teaser** — one or two sentences + photo, linking through to the full About page.
-6. **Contact / CTA** — a direct closing line inviting a project conversation, with your contact method.
+*(Updated Nov 29, 2026 — amended after week 4 build; see note on each changed block.)*
+
+1. **Hero** — a bold, large headline stating what you do (not just a job title), paired with the one-sentence positioning underneath, in a single combined block (no separate intro paragraph — see note below). Optionally, one or two key words in the headline carry a hover note explaining what you mean by them (the Chaachie Designs touch) — this needs you to pick which words and what the note says.
+
+   **Note:** originally planned as two blocks (headline+positioning, then a separate intro paragraph — see old block 2 below). Built as one merged block; plan updated to match.
+2. ~~Short intro paragraph~~ — *removed.* Was planned as a few sentences, Matt Fredette-style, stating the throughline in your work. Folded into the Hero block above instead of standing alone.
+3. **About (teaser)** — a short on-page teaser using the About text from lesson 7, not the full About-page content. A dedicated About page with the fuller content (photo, tools/skills, etc.) is still planned separately for later.
+
+   **Note:** *(2026-11-30)* restored to Home — see note on block 5 below.
+4. **Featured work** — preview cards for your 3–4 projects, each with a one-line hook of what was solved, linking to its full case study.
+
+   **Status:** cards and layout are built, but titles are placeholders and links point nowhere yet — blocked on the Works page case studies being written (weeks 5–6).
+5. **Services (teaser)** — a short on-page teaser using the Services text from lesson 7, not the full Services-page content. A dedicated Services page with the fuller content (the 4 named offerings) is still planned separately for later.
+
+   **Note:** *(2026-11-30)* restored to Home. Previously removed on the assumption About/Services would only exist as standalone pages; lesson 7's solutions reintroduced both as short Home teasers, so the plan is updated to match — the standalone pages come later, in addition to these teasers.
+6. **Contact / CTA** — a full contact form (email, name, message fields), plus a visible response-time line stating how quickly you reply to a form submission or direct email — separate from project availability, which is still discussed per project rather than listed. A persistent "Write Me" CTA button lives in the Header, linking to this section.
+
+   **Note:** originally planned as just a short closing line + contact method; updated to match the built form. Response-time line and header CTA are new additions, not in the original draft. *(2026-11-30: response-time line still not built — to be added in the coming days.)*
 
 ## 4. Open questions
 

@@ -64,3 +64,4 @@ Each has a Storybook story (Controls panel) and a docs page under **Components**
 
 - Site plan: [Portfolio Site — Draft Plan.md](Portfolio%20Site%20—%20Draft%20Plan.md)
 - Storybook tokens reference: [src/stories/Tokens.mdx](src/stories/Tokens.mdx)
+- Homepage section-by-section description (ids, content, responsive behavior, system mapping): [docs/homepage.md](docs/homepage.md)
