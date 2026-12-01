@@ -9,6 +9,8 @@ type FormFieldBaseProps = {
   error?: boolean;
   /** Message shown under the field while `error` is true. Required when `error` is true. */
   errorText?: string;
+  /** Message shown under the field while `error` is false (e.g. a character-limit hint). Replaced by `errorText` once `error` is true. */
+  hint?: string;
   /** Marks the field as disabled via `aria-disabled` (the field stays focusable but rejects input). */
   disabled?: boolean;
 };
@@ -60,23 +62,24 @@ const errorIcon = (multiline: boolean) => (
  * field stays reachable by keyboard, and rejects edits instead of blocking focus.
  */
 export function FormField(formFieldProps: FormFieldProps) {
-  const { label, error = false, errorText, disabled = false } = formFieldProps;
+  const { label, error = false, errorText, hint, disabled = false } = formFieldProps;
   const generatedId = useId();
   const fieldId = formFieldProps.id ?? formFieldProps.name ?? generatedId;
   const errorId = error && errorText ? `${fieldId}-error` : undefined;
+  const hintId = !error && hint ? `${fieldId}-hint` : undefined;
 
   let field: ReactNode;
 
   if (formFieldProps.multiline) {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars -- stripped so `rest` excludes FormField-only props
-    const { multiline, label: _label, error: _error, errorText: _errorText, disabled: _disabled, id: _id, className, onChange, onKeyDown, onPaste, ...rest } = formFieldProps;
+    const { multiline, label: _label, error: _error, errorText: _errorText, hint: _hint, disabled: _disabled, id: _id, className, onChange, onKeyDown, onPaste, ...rest } = formFieldProps;
     field = (
       <textarea
         id={fieldId}
         rows={4}
         aria-disabled={disabled || undefined}
         aria-invalid={error || undefined}
-        aria-describedby={errorId}
+        aria-describedby={errorId ?? hintId}
         onChange={(event) => {
           if (disabled) {
             event.preventDefault();
@@ -104,14 +107,14 @@ export function FormField(formFieldProps: FormFieldProps) {
     );
   } else {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars -- stripped so `rest` excludes FormField-only props
-    const { multiline, label: _label, error: _error, errorText: _errorText, disabled: _disabled, id: _id, className, onChange, onKeyDown, onPaste, ...rest } = formFieldProps;
+    const { multiline, label: _label, error: _error, errorText: _errorText, hint: _hint, disabled: _disabled, id: _id, className, onChange, onKeyDown, onPaste, ...rest } = formFieldProps;
     field = (
       <input
         id={fieldId}
         type="text"
         aria-disabled={disabled || undefined}
         aria-invalid={error || undefined}
-        aria-describedby={errorId}
+        aria-describedby={errorId ?? hintId}
         onChange={(event) => {
           if (disabled) {
             event.preventDefault();
@@ -152,6 +155,10 @@ export function FormField(formFieldProps: FormFieldProps) {
         <p id={errorId} className="text-caption text-danger">
           <span className="sr-only">Error: </span>
           {errorText}
+        </p>
+      ) : hintId ? (
+        <p id={hintId} className="text-caption text-ink-muted">
+          {hint}
         </p>
       ) : null}
     </div>

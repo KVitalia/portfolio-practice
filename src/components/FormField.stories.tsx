@@ -23,6 +23,7 @@ type StoryArgs = {
   defaultValue: string;
   error: boolean;
   errorText: string;
+  hint: string;
   disabled: boolean;
 };
 
@@ -47,6 +48,7 @@ FormField is a text field with its caption shown above it. The caption is never 
 | \`defaultValue\` | initial field value (filled state) | — |
 | \`error\` | \`boolean\` | \`false\` |
 | \`errorText\` | message shown under the field, linked via \`aria-describedby\` while \`error\` is true (announced with a visually-hidden "Error: " prefix) | — |
+| \`hint\` | message shown under the field, linked via \`aria-describedby\`, while \`error\` is false (e.g. a character-limit hint) — replaced by \`errorText\` once \`error\` is true | — |
 | \`disabled\` | \`boolean\` | \`false\` |
 | \`id\` | overrides the auto-generated field id — e.g. to link to it from an error summary | field's \`name\`, or an auto-generated id |
 | \`autoComplete\` | standard HTML autocomplete hint, passed straight through to the \`<input>\`/\`<textarea>\` | — |
@@ -60,6 +62,7 @@ The \`fieldKind\` control below is a Storybook-only shortcut: it sets \`label\`,
 - Focus (keyboard) — a 2px \`ink\` outline, offset from the field, well above the 3:1 rule.
 - Filled — the field holds a value; styling is the same as default, only the content differs.
 - Error — border and the inline icon turn \`danger\`, and a message in \`danger\` appears under the field, linked to it with \`aria-describedby\` so screen readers announce it. The icon sits at the top of a \`multiline\` field instead of centered.
+- Hint — when \`hint\` is set and \`error\` is false, it's shown under the field in \`ink-muted\`, linked via \`aria-describedby\` (e.g. "Up to 1000 characters" under a message field). Once \`error\` becomes true, \`errorText\` takes its place.
 - Disabled — set with \`disabled\`, not the native \`disabled\` attribute: the field is marked \`aria-disabled\` and stays focusable, but rejects typing and pasting, so keyboard and screen-reader users can still reach and hear it.
 
 **Tokens used:** \`surface\`, \`ink\`, \`ink-muted\`, \`danger\`, \`rounded-control\`, \`text-caption\`, \`text-body\`.
@@ -80,6 +83,13 @@ import { FormField } from "@/components/FormField";
 <FormField label="Phone number" type="tel" placeholder="+1 555 000 0000" />
 
 <FormField label="Message" multiline placeholder="Write your message…" />
+
+<FormField
+  label="Message"
+  multiline
+  placeholder="Write your message…"
+  hint="Up to 1000 characters."
+/>
 
 <FormField
   label="Email"
@@ -113,6 +123,7 @@ The \`id\` above lets an error summary link straight to this field (e.g. \`<a hr
     defaultValue: { control: "text" },
     error: { control: "boolean" },
     errorText: { control: "text" },
+    hint: { control: "text" },
     disabled: { control: "boolean" },
   },
   args: {
@@ -120,6 +131,7 @@ The \`id\` above lets an error summary link straight to this field (e.g. \`<a hr
     defaultValue: "",
     error: false,
     errorText: "This field is required.",
+    hint: "",
     disabled: false,
   },
 };
@@ -137,6 +149,7 @@ export const Playground: Story = {
       defaultValue: args.defaultValue,
       error: args.error,
       errorText: args.errorText,
+      hint: args.hint || undefined,
       disabled: args.disabled,
     };
     return preset.multiline ? (
