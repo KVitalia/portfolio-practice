@@ -14,11 +14,11 @@ Texts are reproduced unchanged from the lesson‑7 solutions.
 - **1440:** Same as 1024.
 
 ### 2. Hero / First screen — id: `hero`
-**Content:** Headline "Design built on how people choose" + positioning paragraph + "View Cases" button + photo with persistent gradient card behind it.
-- **375:** Title → subtitle → CTA button (full width, matching text block) → photo below. Gradient card persists behind photo. Title font shrinks as needed so full text is always visible — no truncation, no line cap.
-- **768:** Text block, then photo under text, then CTA at its own natural width (not stretched). Gradient card repositioned behind photo, proportions kept, must not crowd text.
-- **1024:** Text left / photo right. Text column narrower than 1440; gap between columns scales down proportionally from 1440's value.
-- **1440:** Text left / photo right, 153px gap between them. Gradient card persists behind photo.
+**Content:** Headline "UX/UI design for small businesses and startup owners" + positioning paragraph ("I research how people decide to choose a small business, then structure the site around that decision, so owners turn more visitors into real clients.") + "View Cases" button. No photos — text-only hero, centered on the screen, capped at `max-w-field` (560px, ≤600px).
+- **375:** Text block centered, CTA button below it, full width (matching text block).
+- **768:** Text block centered, CTA button below it, at its own natural width (not stretched).
+- **1024:** Same as 768 — text block centered, CTA button below it, natural width.
+- **1440:** Same as 1024/768 — text block centered, CTA button below it, natural width.
 
 ### 3. About me (teaser) — id: `about`
 **Content:** Heading "About me" + description + photo.
@@ -96,7 +96,7 @@ List of services (right column): intro line "**What I can do for you:**", then e
 | # | Section | System components used | What's missing / not covered by the system |
 |---|---|---|---|
 | 1 | Header / Navigation | [Navigation.tsx](../src/components/Navigation.tsx), [Button.tsx](../src/components/Button.tsx) (`secondary`), plain `<Link>` for logo (bespoke, not a system component) | Navigation component has no "shrink/wrap long logo name" behavior — that's Header's own job, and Header currently uses only fixed `text-lead`/`sm:text-heading`/`lg:text-display` steps, not a shrink-to-fit rule. |
-| 2 | Hero | [Button.tsx](../src/components/Button.tsx) (`secondary`), raw `<Image>`/`<h1>`/`<p>` (page layout, fine per CLAUDE) | No fluid-typography mechanism exists in the token system (`@theme` only defines discrete `text-heading`/`text-display` steps) to satisfy "title shrinks so full text is always visible, no truncation" at 375. The 1024 "gap scales down proportionally" also has no concrete token/value. |
+| 2 | Hero | [Button.tsx](../src/components/Button.tsx) (`secondary`), raw `<h1>`/`<p>` (page layout, fine per CLAUDE) | No photos/images in this section anymore — removed along with the gradient-card/portrait composition. Text block is centered and capped at `max-w-field` (560px) at every breakpoint. |
 | 3 | About me | [src/components/sections/About.tsx](../src/components/sections/About.tsx) — 3-column grid at `lg`+ (title / description / photo), stacked below `lg`; raw `<Image>`/`<h2>`/`<p>` (page layout, fine per CLAUDE) | Photo needed a new `aspect-figure` (3:4) token — the existing aspect tokens didn't fit the tall portrait crop; added to `@theme` and documented in CLAUDE.md. Column widths/gaps are an equal `grid-cols-3` split (exact widths still TBD per the General rules note below). |
 | 4 | Works | [WorkCard.tsx](../src/components/WorkCard.tsx) × 3 | The lesson‑7 spec's "274px" text-block width is an arbitrary pixel value — CLAUDE.md prohibits bracket/arbitrary values and this doesn't match any spacing or max-width token. |
 | 5 | Services | [src/components/sections/Services.tsx](../src/components/sections/Services.tsx) — 3-column grid at `lg`+ (title / description / service list), stacked below `lg`; raw `<h2>`/`<p>` (page layout, fine per CLAUDE); new `font-marck` token reusing the existing `text-heading` size step for the service subtitles | Column widths/gaps are an equal `grid-cols-3` split (exact widths still TBD per the General rules note below). The service list column no longer has its own background — it sits on the main page background. |

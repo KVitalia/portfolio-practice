@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Vitalia Kumeska",
-  description: "Design built on how people choose.",
+  description: "UX/UI design for small businesses and startup owners.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
