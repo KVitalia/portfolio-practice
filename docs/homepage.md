@@ -1,6 +1,6 @@
 # Homepage — page description
 
-*Source: lesson 7 solutions (texts + responsive spec), reconciled with [Portfolio Site — Draft Plan.md](../Portfolio%20Site%20—%20Draft%20Plan.md) and [CLAUDE.md](../CLAUDE.md). Last updated 2026-11-30. Lesson‑7 solutions take precedence over the Plan where the two disagree.*
+*Source: lesson 7 solutions (texts + responsive spec), reconciled with [Portfolio Site — Draft Plan.md](../Portfolio%20Site%20—%20Draft%20Plan.md) and [CLAUDE.md](../CLAUDE.md). Last updated 2026-12-01. Lesson‑7 solutions take precedence over the Plan where the two disagree.*
 
 ## Part 1 — Section-by-section description
 
@@ -20,12 +20,23 @@ Texts are reproduced unchanged from the lesson‑7 solutions.
 - **1024:** Text left / photo right. Text column narrower than 1440; gap between columns scales down proportionally from 1440's value.
 - **1440:** Text left / photo right, 153px gap between them. Gradient card persists behind photo.
 
-### 3. About (teaser) — id: `about`
-**Content:** "A well-organized UI/UX designer, I structure information so it's clear and easy to use. Simplicity and convenience guide my design choices, along with inspiration from nature's brightness. When something's unclear, let's figure it out together — your input is just as welcome as mine. Empathy matters most in my work. By education, I'm a teacher-economist and designer — newer to design, and I bring that analytical, people-first background to every project."
-- **375:** Text on full screen width.
-- **768:** Like 375, but the text width is limited.
-- **1024:** Like 768.
-- **1440:** Like 768.
+### 3. About me (teaser) — id: `about`
+**Content:** Heading "About me" + description + photo.
+
+Description text:
+> A well-organized UI/UX designer, I structure information so it's clear and easy to use. Simplicity and convenience guide my design choices, along with inspiration from nature's brightness.
+>
+> When something's unclear, let's figure it out together — your input is just as welcome as mine.
+>
+> Empathy matters most in my work.
+>
+> By education, I'm a teacher, economist and designer; newer to design, but I bring that analytical, people-first attitude to every project.
+
+**Composition:** three columns at 1024/1440 — title left, description in the middle, photo right. Stacked at 375/768 — title, then description, then photo.
+- **375:** Stacked: title, below it description, below that photo. Full screen width.
+- **768:** Same stacked order as 375.
+- **1024:** Three columns: title / description / photo.
+- **1440:** Same three-column layout as 1024.
 
 ### 4. Works — id: `works`
 **Content:** Section heading "Works" + 3 WorkCards (number, project name, picture, description/role/achieved).
@@ -35,8 +46,26 @@ Texts are reproduced unchanged from the lesson‑7 solutions.
 - **1440:** Three cards in a row, same fixed size as 1024 — extra width becomes margin/whitespace around the row.
 
 ### 5. Services (teaser) — id: `services`
-**Content:** "I design UI/UX for websites and mobile apps. My process starts with research into your business and competitors, and into how your users behave — so I understand what will actually meet your goals and your clients' needs. From there, I structure everything into clear flows, then bring it to life through drafts and mockups that become the finished website. For apps, I design the full user journey — from onboarding and account setup to the experience each type of user needs." Content is provisional — additional elements will be added later.
-- **375 / 768 / 1024 / 1440:** not specified yet.
+**Content:** Heading "Services" + introduction description (middle column) + markdown list (right column, on a background different from the main page background — background image to be supplied later).
+
+Introduction description (middle column):
+> I design UI/UX for websites, landing pages, and mobile apps.
+>
+> My process starts with research into your business and competitors, and into how your users behave, so I understand what will actually meet your goals and your clients' needs.
+>
+> From there, I structure everything into clear flows and bring it to life through drafts and mockups.
+
+Markdown list (right column):
+> **What I can do for you:**
+> - Websites: clear, easy-to-navigate interfaces built on research into your business and your users
+> - Landing pages: focused pages designed to turn visitors into customers
+> - Mobile apps: the full user journey, from onboarding and account setup to the experience each type of user needs
+
+**Composition:** three columns at 1024/1440 — title left, introduction description in the middle, markdown list right. Stacked at 375/768 — title, then description, then markdown list.
+- **375:** Stacked: title, below it description, below that the markdown list. Full screen width.
+- **768:** Same stacked order as 375.
+- **1024:** Three columns: title / description / markdown list.
+- **1440:** Same three-column layout as 1024.
 
 ### 6. Contact form — id: `get-in-touch`
 **Content:** Heading "Get in Touch" + subheading "Tell me about the project" + email/name/message fields + submit button ("Write Me"). Additional lines (e.g. a response-time line) will be added later these days.
@@ -62,16 +91,17 @@ Texts are reproduced unchanged from the lesson‑7 solutions.
 |---|---|---|---|
 | 1 | Header / Navigation | [Navigation.tsx](../src/components/Navigation.tsx), [Button.tsx](../src/components/Button.tsx) (`secondary`), plain `<Link>` for logo (bespoke, not a system component) | Navigation component has no "shrink/wrap long logo name" behavior — that's Header's own job, and Header currently uses only fixed `text-lead`/`sm:text-heading`/`lg:text-display` steps, not a shrink-to-fit rule. |
 | 2 | Hero | [Button.tsx](../src/components/Button.tsx) (`secondary`), raw `<Image>`/`<h1>`/`<p>` (page layout, fine per CLAUDE) | No fluid-typography mechanism exists in the token system (`@theme` only defines discrete `text-heading`/`text-display` steps) to satisfy "title shrinks so full text is always visible, no truncation" at 375. The 1024 "gap scales down proportionally" also has no concrete token/value. |
-| 3 | About | None dedicated — would reuse plain text tokens (`text-body`/`text-lead`); no "profile" component exists | No visual/photo is mentioned in the lesson‑7 text, but the Plan's About *page* spec calls for a photo. Unclear whether this Home teaser needs an image at all. |
+| 3 | About me | [src/components/sections/About.tsx](../src/components/sections/About.tsx) — currently a 2-column grid (text left, photo right), heading still reads "About" | Needs restructuring into 3 columns (title / description / photo) at 1024/1440 — no 3-column layout pattern exists yet in any section, and the heading text needs updating to "About me". |
 | 4 | Works | [WorkCard.tsx](../src/components/WorkCard.tsx) × 3 | The lesson‑7 spec's "274px" text-block width is an arbitrary pixel value — CLAUDE.md prohibits bracket/arbitrary values and this doesn't match any spacing or max-width token. |
-| 5 | Services | None dedicated — plain text tokens only | Lesson‑7 text is one flowing paragraph; the Plan's Services *page* spec frames the offering as 4 discrete items (landing page, full website, UX flow, ongoing partnership). No component exists for either shape. |
+| 5 | Services | [src/components/sections/Services.tsx](../src/components/sections/Services.tsx) — currently just the "Services" heading, no body content yet | Needs the intro/markdown-list content and a 3-column layout (title / description / markdown list) at 1024/1440. The markdown-list column's "different background" is an image the user will supply later — not a color, so it doesn't conflict with the "don't add new `@theme` colors" rule, but no image/aspect token for it exists yet. No component renders a bulleted "markdown list" today. |
 | 6 | Contact form | [FormField.tsx](../src/components/FormField.tsx) × 3, [Button.tsx](../src/components/Button.tsx) (`main`, submit) | Matches the system well. Missing lines (e.g. response-time line) to be added later. |
 | 7 | Footer | Plain `<a>` tags (page layout, fine per CLAUDE) | Resume link is `href="#"` (placeholder); LinkedIn/Behance point to generic domains, not real profile URLs. |
 
 ## Comments
 
 **Missing ids / missing or ambiguous behavior**
-- Services: no behavior defined at any of the four widths yet (content is provisional, "additional elements" still to come).
+- About me / Services: the 375→768 "stacked" and 1024→1440 "three columns" breakpoints are now defined, but exact column widths/gaps and the 768↔1024 transition point are not specified.
+- Services: the markdown-list column's background image hasn't been supplied yet.
 - Contact form: form width at 768 ("TBD") and field-width percentage at 1024 ("TBD") are explicitly unresolved.
 - General rules: side margins, inter-section padding, and max-width-vs-full-width for most sections are explicitly "TBD."
 

@@ -34,15 +34,15 @@ I research how customers choose a small business, then structure the website's c
 
    **Note:** originally planned as two blocks (headline+positioning, then a separate intro paragraph — see old block 2 below). Built as one merged block; plan updated to match.
 2. ~~Short intro paragraph~~ — *removed.* Was planned as a few sentences, Matt Fredette-style, stating the throughline in your work. Folded into the Hero block above instead of standing alone.
-3. **About (teaser)** — a short on-page teaser using the About text from lesson 7, not the full About-page content. A dedicated About page with the fuller content (photo, tools/skills, etc.) is still planned separately for later.
+3. **About me (teaser)** — a short on-page teaser using the About text from lesson 7, not the full About-page content. Heading reads "About me". Three columns at 1024/1440 (title / description / photo); stacked (title, then description, then photo) at 375/768. A dedicated About page with the fuller content (photo, tools/skills, etc.) is still planned separately for later.
 
-   **Note:** *(2026-11-30)* restored to Home — see note on block 5 below.
+   **Note:** *(2026-11-30)* restored to Home — see note on block 5 below. *(2026-12-01: renamed heading to "About me" and specified the 3-column/stacked composition.)*
 4. **Featured work** — preview cards for your 3–4 projects, each with a one-line hook of what was solved, linking to its full case study.
 
    **Status:** cards and layout are built, but titles are placeholders and links point nowhere yet — blocked on the Works page case studies being written (weeks 5–6).
-5. **Services (teaser)** — a short on-page teaser using the Services text from lesson 7, not the full Services-page content. A dedicated Services page with the fuller content (the 4 named offerings) is still planned separately for later.
+5. **Services (teaser)** — a short on-page teaser using the Services text from lesson 7, not the full Services-page content. Text split into an introduction description (middle column) and a "What I can do for you" markdown list of 3 items — websites, landing pages, mobile apps (right column, on a background different from the page background; background image to follow). Three columns at 1024/1440 (title / description / markdown list); stacked (title, then description, then markdown list) at 375/768. A dedicated Services page with the fuller content (the 4 named offerings) is still planned separately for later.
 
-   **Note:** *(2026-11-30)* restored to Home. Previously removed on the assumption About/Services would only exist as standalone pages; lesson 7's solutions reintroduced both as short Home teasers, so the plan is updated to match — the standalone pages come later, in addition to these teasers.
+   **Note:** *(2026-11-30)* restored to Home. Previously removed on the assumption About/Services would only exist as standalone pages; lesson 7's solutions reintroduced both as short Home teasers, so the plan is updated to match — the standalone pages come later, in addition to these teasers. *(2026-12-01: split the teaser text into intro + markdown list and specified the 3-column/stacked composition.)*
 6. **Contact / CTA** — a full contact form (email, name, message fields), plus a visible response-time line stating how quickly you reply to a form submission or direct email — separate from project availability, which is still discussed per project rather than listed. A persistent "Write Me" CTA button lives in the Header, linking to this section.
 
    **Note:** originally planned as just a short closing line + contact method; updated to match the built form. Response-time line and header CTA are new additions, not in the original draft. *(2026-11-30: response-time line still not built — to be added in the coming days.)*
