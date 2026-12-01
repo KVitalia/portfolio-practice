@@ -32,7 +32,7 @@ All defined in `@theme` in [src/app/globals.css](src/app/globals.css). Use only 
 - Spacing inside components: only the steps that equal 8/12/16/24/32px — Tailwind `2`/`3`/`4`/`6`/`8` (e.g. `p-2`, `gap-4`, `px-6`). No arbitrary values.
 - Page layout tokens (page composition only, not components — components stay on the 8/12/16/24/32 steps): `--container-page` (`max-w-page`, 1240px) caps the shared content width; `--spacing-section` (`gap-section`/`py-section`/`pb-section`, 100px) sets the vertical gap between page sections (`Header`/`Hero`/`About`/`Works`/`Services`/`Contacts`/`Footer` on [src/app/page.tsx](src/app/page.tsx)).
 - Radii: `rounded-control` (buttons, fields), `rounded-card` (cards). Currently `0px` — the layout uses right angles everywhere.
-- Image proportions: `aspect-hero`, `aspect-band`, `aspect-portrait`, `aspect-cover`.
+- Image proportions: `aspect-hero`, `aspect-band`, `aspect-portrait`, `aspect-cover`, `aspect-figure` (3:4 tall portrait crop, e.g. the About photo).
 - Max widths: `max-w-field` (560px) caps a control's width on desktop while still shrinking to fill a narrower mobile container. `max-w-card` (400px) caps a card's width so several fit side by side in a row; shrinks the same way.
 - See the "Foundations/Tokens" page in Storybook ([src/stories/Tokens.mdx](src/stories/Tokens.mdx)) for a visual reference.
 
