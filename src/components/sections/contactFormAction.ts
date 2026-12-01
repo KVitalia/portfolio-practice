@@ -1,5 +1,7 @@
 "use server";
 
+import { Resend } from "resend";
+
 export type ContactFormValues = {
   name: string;
   email: string;
@@ -12,6 +14,7 @@ export type ContactFormState = {
   values: ContactFormValues;
   errors: ContactFormErrors;
   success: boolean;
+  sendError: boolean;
 };
 
 const EMAIL_FORMAT = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -29,7 +32,7 @@ export async function submitContactForm(
   const values: ContactFormValues = { name, email, message };
 
   if (honeypot) {
-    return { values, errors: {}, success: true };
+    return { values, errors: {}, success: true, sendError: false };
   }
 
   const errors: ContactFormErrors = {};
@@ -51,8 +54,28 @@ export async function submitContactForm(
   }
 
   if (Object.keys(errors).length > 0) {
-    return { values, errors, success: false };
+    return { values, errors, success: false, sendError: false };
   }
 
-  return { values, errors: {}, success: true };
+  try {
+    const resend = new Resend(process.env.RESEND_API_KEY);
+
+    const { error } = await resend.emails.send({
+      from: "Portfolio <onboarding@resend.dev>",
+      to: "vital24@gmail.com",
+      replyTo: email,
+      subject: `Request from the site from ${name}`,
+      text: `Name: ${name}\nEmail: ${email}\nMessage: ${message}`,
+    });
+
+    if (error) {
+      console.error("Failed to send contact form email:", error);
+      return { values, errors: {}, success: false, sendError: true };
+    }
+  } catch (error) {
+    console.error("Failed to send contact form email:", error);
+    return { values, errors: {}, success: false, sendError: true };
+  }
+
+  return { values, errors: {}, success: true, sendError: false };
 }

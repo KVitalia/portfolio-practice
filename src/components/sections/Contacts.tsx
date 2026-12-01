@@ -15,6 +15,7 @@ const initialContactFormState: ContactFormState = {
   values: { name: "", email: "", message: "" },
   errors: {},
   success: false,
+  sendError: false,
 };
 
 export function Contacts() {
@@ -41,6 +42,12 @@ export function Contacts() {
 
         {!state.success ? (
           <>
+            {state.sendError ? (
+              <p role="alert" className="w-full max-w-field text-body text-danger">
+                Your request didn&apos;t go through. Try sending it again, or write to vital24@gmail.com
+              </p>
+            ) : null}
+
             {errorEntries.length > 0 ? (
               <div
                 ref={summaryRef}

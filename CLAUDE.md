@@ -62,6 +62,13 @@ Each has a Storybook story (Controls panel) and a docs page under **Components**
 - Breakpoints: unprefixed is 375px, `md:` is 768px, `lg:` is 1024px, `xl:` is 1440px (Tailwind's `xl:` applies from 1280px up). Don't use `sm:` or `2xl:`.
 - Each homepage section lives in `src/components/sections/` as its own component — it's page layout, not a design-system component, so it doesn't get a Storybook story.
 
+## Contact Form
+
+- Server Action: [src/components/sections/contactFormAction.ts](src/components/sections/contactFormAction.ts), used by [src/components/sections/Contacts.tsx](src/components/sections/Contacts.tsx).
+- After field validation and the honeypot check pass, the action sends the message via Resend (`resend.emails.send()`), with the Resend client created inside the action, not at module scope.
+- The Resend API key lives in the `RESEND_API_KEY` env var — set in `.env.local` for local dev and in the Vercel project's environment variables for production. Never read `.env*` files or print the key; it's already set.
+- Any failure (missing key, thrown exception, or an error in the Resend response) is handled the same way: the action returns `sendError: true`, the form keeps the visitor's entered values, and the UI shows "Your request didn't go through. Try sending it again, or write to vital24@gmail.com" above the form. The actual error is logged with `console.error` on the server only (no key in the log).
+
 ## Links
 
 - Site plan: [Portfolio Site — Draft Plan.md](Portfolio%20Site%20—%20Draft%20Plan.md)
