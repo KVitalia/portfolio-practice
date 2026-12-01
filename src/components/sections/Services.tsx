@@ -1,3 +1,20 @@
+const services = [
+  {
+    title: "Websites",
+    description:
+      "clear, easy-to-navigate interfaces built on research into your business and your users",
+  },
+  {
+    title: "Landing pages",
+    description: "focused pages designed to turn visitors into customers",
+  },
+  {
+    title: "Mobile apps",
+    description:
+      "the full user journey, from onboarding and account setup to the experience each type of user needs",
+  },
+];
+
 export function Services() {
   return (
     <section id="services" className="w-full px-6 md:px-8">
@@ -10,9 +27,13 @@ export function Services() {
           </p>
 
           <p className="text-lead text-ink-muted">
-            My process starts with research into your business and competitors, and into how your
-            users behave, so I understand what will actually meet your goals and your
-            clients&apos; needs.
+            My process starts with <span className="font-bold text-accent">research</span> into
+            your business and competitors, and into how your users behave, so I understand what
+            will actually{" "}
+            <span className="font-bold text-accent">
+              meet your goals and your clients&apos; needs
+            </span>
+            .
           </p>
 
           <p className="text-lead text-ink-muted">
@@ -21,19 +42,16 @@ export function Services() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-4 bg-surface p-6">
+        <div className="flex flex-col gap-6">
           <p className="text-lead font-semibold text-ink">What I can do for you:</p>
-          <ul className="flex list-disc flex-col gap-2 pl-6 text-body text-ink-muted">
-            <li>
-              Websites: clear, easy-to-navigate interfaces built on research into your business
-              and your users
-            </li>
-            <li>Landing pages: focused pages designed to turn visitors into customers</li>
-            <li>
-              Mobile apps: the full user journey, from onboarding and account setup to the
-              experience each type of user needs
-            </li>
-          </ul>
+          <div className="flex flex-col gap-6">
+            {services.map(({ title, description }) => (
+              <div key={title} className="flex flex-col gap-2">
+                <p className="font-marck text-heading font-normal text-accent">{title}</p>
+                <p className="text-body text-ink-muted">{description}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

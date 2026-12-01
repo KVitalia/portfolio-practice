@@ -25,7 +25,7 @@ All defined in `@theme` in [src/app/globals.css](src/app/globals.css). Use only 
 ## Typography
 
 - Text scale: `text-caption`, `text-body`, `text-lead`, `text-heading`, `text-display` — each pairs size with its own line-height/letter-spacing/weight, defined in `@theme`.
-- Fonts: `font-sans` (Wix Madefor Text, body/UI) and `font-istok` (Istok Web, used for the logo wordmark), both set up in [src/app/fonts.ts](src/app/fonts.ts).
+- Fonts: `font-sans` (Wix Madefor Text, body/UI), `font-istok` (Istok Web, used for the logo wordmark), and `font-marck` (Marck Script, accent subtitles — e.g. the Services list item titles — paired with the existing `text-heading` size step plus `font-normal`, since Marck Script only ships weight 400), all set up in [src/app/fonts.ts](src/app/fonts.ts).
 
 ## Spacing, Radii & Proportions
 

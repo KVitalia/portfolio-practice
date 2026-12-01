@@ -1,4 +1,4 @@
-import { Istok_Web, Wix_Madefor_Text } from "next/font/google";
+import { Istok_Web, Marck_Script, Wix_Madefor_Text } from "next/font/google";
 
 export const istokWeb = Istok_Web({
   variable: "--font-istok-web",
@@ -9,5 +9,11 @@ export const istokWeb = Istok_Web({
 export const wixMadeforText = Wix_Madefor_Text({
   variable: "--font-wix-madefor-text",
   weight: ["400", "500", "600", "700"],
+  subsets: ["latin", "cyrillic"],
+});
+
+export const marckScript = Marck_Script({
+  variable: "--font-marck-script",
+  weight: ["400"],
   subsets: ["latin", "cyrillic"],
 });

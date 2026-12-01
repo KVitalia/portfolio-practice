@@ -55,15 +55,24 @@ displays it.
 
 ## Type
 
-Two families: **Istok Web** (`font-istok`, weight 700 — wordmark only) and
-**Wix Madefor Text** (`font-sans`, the default — everything else). Both support Cyrillic.
-Letter-spacing is `0` across the whole scale.
+Three families: **Istok Web** (`font-istok`, weight 700 — wordmark only), **Wix Madefor Text**
+(`font-sans`, the default — everything else), and **Marck Script** (`font-marck`, weight 400 —
+accent subtitles, e.g. the Services list item titles). Marck Script reuses the `text-heading`
+size step with `font-normal` (it only ships weight 400, not `text-heading`'s default 600). All
+three support Cyrillic. Letter-spacing is `0` across the whole scale.
 
 <Typeset
   fontSizes={['0.75rem', '1rem', '1.25rem', '2rem', '3.5rem']}
   fontWeight={400}
   sampleText="Design built on how people choose"
   fontFamily="var(--font-sans)"
+/>
+
+<Typeset
+  fontSizes={['2rem']}
+  fontWeight={400}
+  sampleText="Websites"
+  fontFamily="var(--font-marck)"
 />
 
 <table>
@@ -74,7 +83,7 @@ Letter-spacing is `0` across the whole scale.
     <tr><td><code>text-caption</code></td><td>12px</td><td>1.3</td><td>600</td><td>Tags, small meta labels</td></tr>
     <tr><td><code>text-body</code></td><td>16px</td><td>1.5</td><td>400</td><td>Nav, body copy, links, buttons</td></tr>
     <tr><td><code>text-lead</code></td><td>20px</td><td>1.6</td><td>400</td><td>Hero intro paragraph</td></tr>
-    <tr><td><code>text-heading</code></td><td>32px</td><td>1.25</td><td>600</td><td>Section and card headings</td></tr>
+    <tr><td><code>text-heading</code></td><td>32px</td><td>1.25</td><td>600 (400 for <code>font-marck</code>)</td><td>Section and card headings; also <code>font-marck</code> accent subtitles</td></tr>
     <tr><td><code>text-display</code></td><td>56px</td><td>1.1</td><td>700</td><td>Wordmark, hero-scale display text</td></tr>
   </tbody>
 </table>

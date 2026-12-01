@@ -46,20 +46,26 @@ Description text:
 - **1440:** Three cards in a row, same fixed size as 1024 — extra width becomes margin/whitespace around the row.
 
 ### 5. Services (teaser) — id: `services`
-**Content:** Heading "Services" + introduction description (middle column) + markdown list (right column, on a background different from the main page background — background image to be supplied later).
+**Content:** Heading "Services" + introduction description (middle column) + list of services (right column, on the main page background — no separate card background).
 
-Introduction description (middle column):
+Introduction description (middle column), with **research** and **meet your goals and your clients' needs** bolded in `accent` (same treatment as the About section's description):
 > I design UI/UX for websites, landing pages, and mobile apps.
 >
-> My process starts with research into your business and competitors, and into how your users behave, so I understand what will actually meet your goals and your clients' needs.
+> My process starts with **research** into your business and competitors, and into how your users behave, so I understand what will actually **meet your goals and your clients' needs**.
 >
 > From there, I structure everything into clear flows and bring it to life through drafts and mockups.
 
-Markdown list (right column):
+List of services (right column): intro line "**What I can do for you:**", then each service as a subtitle (no colon, no icon/sticker — e.g. "Websites") set in `font-marck`/`text-heading` (with `font-normal`, since Marck Script only has weight 400) and `accent`, followed by its description on the line below:
 > **What I can do for you:**
-> - Websites: clear, easy-to-navigate interfaces built on research into your business and your users
-> - Landing pages: focused pages designed to turn visitors into customers
-> - Mobile apps: the full user journey, from onboarding and account setup to the experience each type of user needs
+>
+> Websites
+> clear, easy-to-navigate interfaces built on research into your business and your users
+>
+> Landing pages
+> focused pages designed to turn visitors into customers
+>
+> Mobile apps
+> the full user journey, from onboarding and account setup to the experience each type of user needs
 
 **Composition:** three columns at 1024/1440 — title left, introduction description in the middle, markdown list right. Stacked at 375/768 — title, then description, then markdown list.
 - **375:** Stacked: title, below it description, below that the markdown list. Full screen width.
@@ -93,7 +99,7 @@ Markdown list (right column):
 | 2 | Hero | [Button.tsx](../src/components/Button.tsx) (`secondary`), raw `<Image>`/`<h1>`/`<p>` (page layout, fine per CLAUDE) | No fluid-typography mechanism exists in the token system (`@theme` only defines discrete `text-heading`/`text-display` steps) to satisfy "title shrinks so full text is always visible, no truncation" at 375. The 1024 "gap scales down proportionally" also has no concrete token/value. |
 | 3 | About me | [src/components/sections/About.tsx](../src/components/sections/About.tsx) — 3-column grid at `lg`+ (title / description / photo), stacked below `lg`; raw `<Image>`/`<h2>`/`<p>` (page layout, fine per CLAUDE) | Photo needed a new `aspect-figure` (3:4) token — the existing aspect tokens didn't fit the tall portrait crop; added to `@theme` and documented in CLAUDE.md. Column widths/gaps are an equal `grid-cols-3` split (exact widths still TBD per the General rules note below). |
 | 4 | Works | [WorkCard.tsx](../src/components/WorkCard.tsx) × 3 | The lesson‑7 spec's "274px" text-block width is an arbitrary pixel value — CLAUDE.md prohibits bracket/arbitrary values and this doesn't match any spacing or max-width token. |
-| 5 | Services | [src/components/sections/Services.tsx](../src/components/sections/Services.tsx) — 3-column grid at `lg`+ (title / description / markdown list), stacked below `lg`; raw `<ul>`/`<h2>`/`<p>` (page layout, fine per CLAUDE) | The markdown-list column's background currently reuses the `surface` token as a stand-in for the "different background" until the user supplies a background image — no new color was added, but no dedicated image/aspect token for that background exists yet. Column widths/gaps are an equal `grid-cols-3` split (exact widths still TBD per the General rules note below). |
+| 5 | Services | [src/components/sections/Services.tsx](../src/components/sections/Services.tsx) — 3-column grid at `lg`+ (title / description / service list), stacked below `lg`; raw `<h2>`/`<p>` (page layout, fine per CLAUDE); new `font-marck` token reusing the existing `text-heading` size step for the service subtitles | Column widths/gaps are an equal `grid-cols-3` split (exact widths still TBD per the General rules note below). The service list column no longer has its own background — it sits on the main page background. |
 | 6 | Contact form | [FormField.tsx](../src/components/FormField.tsx) × 3, [Button.tsx](../src/components/Button.tsx) (`main`, submit) | Matches the system well. Missing lines (e.g. response-time line) to be added later. |
 | 7 | Footer | Plain `<a>` tags (page layout, fine per CLAUDE) | Resume link is `href="#"` (placeholder); LinkedIn/Behance point to generic domains, not real profile URLs. |
 
@@ -101,7 +107,6 @@ Markdown list (right column):
 
 **Missing ids / missing or ambiguous behavior**
 - About me / Services: the 375→768 "stacked" and 1024→1440 "three columns" breakpoints are now defined, but exact column widths/gaps and the 768↔1024 transition point are not specified.
-- Services: the markdown-list column's background image hasn't been supplied yet.
 - Contact form: form width at 768 ("TBD") and field-width percentage at 1024 ("TBD") are explicitly unresolved.
 - General rules: side margins, inter-section padding, and max-width-vs-full-width for most sections are explicitly "TBD."
 

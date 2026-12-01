@@ -14,6 +14,7 @@
   /* Fonts */
   --font-sans: var(--font-wix-madefor-text);
   --font-istok: var(--font-istok-web);
+  --font-marck: var(--font-marck-script);
 
   /* Text scale: size, line-height, letter-spacing, weight */
   --text-caption: 0.75rem;
