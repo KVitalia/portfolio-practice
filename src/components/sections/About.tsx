@@ -10,24 +10,25 @@ export function About() {
         <div className="flex flex-col gap-4">
           <p className="text-lead text-ink-muted">
             A well-organized UI/UX designer, I structure information so it&apos;s{" "}
-            <span className="font-semibold text-accent">clear</span> and easy to use.{" "}
-            <span className="font-semibold text-accent">Simplicity</span> and convenience guide my
+            <span className="font-bold text-accent">clear</span> and easy to use.{" "}
+            <span className="font-bold text-accent">Simplicity</span> and convenience guide my
             design choices, along with inspiration from nature&apos;s brightness.
           </p>
 
           <p className="text-lead text-ink-muted">
             When something&apos;s unclear, let&apos;s figure it out{" "}
-            <span className="font-semibold text-accent">together</span> — your input is just as
+            <span className="font-bold text-accent">together</span> — your input is just as
             welcome as mine.
           </p>
 
           <p className="text-lead text-ink-muted">
-            <span className="font-semibold text-accent">Empathy</span> matters most in my work.
+            <span className="font-bold text-accent">Empathy</span> matters most in my work.
           </p>
 
           <p className="text-lead text-ink-muted">
             By education, I&apos;m a teacher, economist and designer; newer to design, but I bring
-            that analytical, people-first attitude to every project.
+            that analytical, <span className="font-bold text-accent">people-first attitude</span>{" "}
+            to every project.
           </p>
         </div>
 
