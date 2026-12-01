@@ -39,7 +39,7 @@ export function Works() {
       <div className="mx-auto flex w-full max-w-page flex-col gap-8">
         <h2 className="text-display text-ink">Works</h2>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="grid grid-cols-1 justify-items-center gap-6 lg:grid-cols-3">
           {cases.map((item) => (
             <WorkCard
               key={item.number}

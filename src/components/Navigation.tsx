@@ -16,8 +16,10 @@ type NavigationProps = {
    * Extra classes for the root `<nav>`. Pass `flex-1` (or similar) when
    * Navigation sits beside other flex siblings (e.g. a logo and a button) so
    * it actually grows to fill the row instead of shrinking to just its
-   * toggle button's width — the mobile dropdown is positioned relative to
-   * this element, so a too-narrow box makes the open menu's items misalign.
+   * toggle button's width. The root `<nav>` itself has no `position`, so the
+   * opened mobile menu spans the width of the nearest positioned ancestor —
+   * give it a `relative`, full-width wrapper (e.g. the page header) so the
+   * menu reaches both screen edges.
    */
   className?: string;
 };
@@ -56,9 +58,11 @@ function MenuIcon({ open }: { open: boolean }) {
  * Site navigation menu.
  *
  * On a wide screen the items show as a plain horizontal row. On a narrow
- * screen they collapse into a toggle button; the opened menu floats above
- * the page (it doesn't push page content down) and closes on Escape, on
- * selecting an item, or by toggling the button again.
+ * screen they collapse into a toggle button; the opened menu spans the full
+ * width of its nearest positioned ancestor, floats above the page (it
+ * doesn't push page content down), and locks page scroll while open so the
+ * dimmed/blurred backdrop never falls out of sync with scrolled content. It
+ * closes on Escape, on selecting an item, or by toggling the button again.
  */
 export function Navigation({ items, activeHref, className }: NavigationProps) {
   const [open, setOpen] = useState(false);
@@ -77,6 +81,17 @@ export function Navigation({ items, activeHref, className }: NavigationProps) {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return;
+
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    root.style.overflow = "hidden";
+    return () => {
+      root.style.overflow = previousOverflow;
+    };
+  }, [open]);
+
   function itemClasses(href: string) {
     const isActive = href === activeHref;
     return [
@@ -87,7 +102,7 @@ export function Navigation({ items, activeHref, className }: NavigationProps) {
   }
 
   return (
-    <nav className={["relative bg-canvas", className].filter(Boolean).join(" ")} aria-label="Site">
+    <nav className={["bg-canvas", className].filter(Boolean).join(" ")} aria-label="Site">
       <div className="flex items-center justify-end gap-6 px-4 py-4">
         <ul className="hidden md:flex items-center gap-6">
           {items.map((item) => (
@@ -126,7 +141,7 @@ export function Navigation({ items, activeHref, className }: NavigationProps) {
       {open ? (
         <ul
           id={menuId}
-          className="absolute top-full right-0 z-10 flex w-max flex-col items-end gap-2 border border-line bg-surface p-4 md:hidden"
+          className="absolute inset-x-0 top-full z-10 flex w-full flex-col items-center gap-2 border border-line bg-surface p-4 md:hidden"
         >
           {items.map((item) => (
             <li key={item.href}>

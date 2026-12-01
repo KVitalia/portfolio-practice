@@ -8,8 +8,8 @@ Texts are reproduced unchanged from the lesson‑7 solutions.
 
 ### 1. Header / Navigation — id: `nav`
 **Content:** Logo wordmark "VITALIA KUMESKA" (links to the top of the page) + nav items Works/About/Services (in-page anchors `#works` / `#about` / `#services`) + "Write Me" button (links to `#get-in-touch`). Works and About do not have dedicated pages yet — the nav items currently point to same-page sections; the About and Works sections will be created later today/tomorrow.
-- **375:** Logo left, menu button right. Menu opens as a full-width dropdown panel below the nav bar, blurring content beneath. Long logo name: font shrinks, can wrap to two lines.
-- **768:** Same as 375 (same dropdown, same logo shrink/wrap rule).
+- **375:** Logo left, menu button right. Menu opens as a dropdown panel spanning the full width of the screen, below the nav bar, blurring content beneath; page scroll locks while the menu is open. Long logo name: font shrinks, can wrap to two lines.
+- **768:** Same as 1024/1440 — nav items in a line, no hamburger. (The hamburger/full-width-dropdown behavior from 375 only applies below 768, per the Navigation component's `md:` breakpoint in [CLAUDE.md](../CLAUDE.md).)
 - **1024:** Nav items in a line, left-aligned.
 - **1440:** Same as 1024.
 
@@ -42,8 +42,8 @@ Below the description, a handwritten-style signature note "Vitalia K." set in `f
 
 ### 4. Works — id: `works`
 **Content:** Section heading "Works" + 3 WorkCards (number, project name, picture, description/role/achieved).
-- **375:** Cards stacked one under another. Each card's text block is 274px wide. (Pagination chevron deferred — not needed now.)
-- **768:** Same as 375 (stacked).
+- **375:** Cards stacked one under another, centered horizontally. Each card's text block is 274px wide. (Pagination chevron deferred — not needed now.)
+- **768:** Same as 375 (stacked, centered).
 - **1024:** Three cards in a row, fixed card size.
 - **1440:** Three cards in a row, same fixed size as 1024 — extra width becomes margin/whitespace around the row.
 

@@ -10,7 +10,7 @@ const navItems = [
 
 export function Header() {
   return (
-    <header id="nav" className="flex w-full items-center gap-4 px-6 py-6 md:px-8 md:py-8">
+    <header id="nav" className="relative flex w-full items-center gap-4 px-6 py-6 md:px-8 md:py-8">
       <div className="mx-auto flex w-full max-w-page items-center gap-4">
         <Link href="/" className="font-istok text-lead font-bold text-accent-logo md:text-heading lg:text-display">
           VITALIA KUMESKA

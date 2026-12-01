@@ -16,7 +16,7 @@ const meta = {
     docs: {
       description: {
         component: `
-Navigation is the site menu. It aligns to the right of its container, leaving room for a logo/wordmark on the left. On a wide screen it shows as a plain horizontal row of links. On a narrow screen it collapses into a toggle button, also right-aligned; the opened menu floats above the page content (it doesn't push the page down) and closes on Escape, on selecting an item, or by toggling the button again. Use Storybook's Viewport toolbar to check the narrow-screen behavior.
+Navigation is the site menu. It aligns to the right of its container, leaving room for a logo/wordmark on the left. On a wide screen it shows as a plain horizontal row of links. On a narrow screen it collapses into a toggle button, also right-aligned; the opened menu floats above the page content (it doesn't push the page down), spans the full width of its nearest positioned ancestor (see \`className\` below), and locks page scroll while open. It closes on Escape, on selecting an item, or by toggling the button again. Use Storybook's Viewport toolbar to check the narrow-screen behavior.
 
 **Parameters**
 
@@ -24,7 +24,7 @@ Navigation is the site menu. It aligns to the right of its container, leaving ro
 | --- | --- | --- |
 | \`items\` | \`{ label, href }[]\` | — |
 | \`activeHref\` | \`href\` of the current page | — |
-| \`className\` | extra classes for the root \`<nav>\` — pass \`flex-1\` (or similar) when it sits beside other flex siblings (a logo, a button) so it actually grows to fill the row | — |
+| \`className\` | extra classes for the root \`<nav>\` — pass \`flex-1\` (or similar) when it sits beside other flex siblings (a logo, a button) so it actually grows to fill the row. The \`<nav>\` itself has no \`position\`, so the opened mobile menu spans the width of the nearest positioned ancestor — wrap Navigation in a \`relative\`, full-width container (e.g. the page header) so the menu reaches both screen edges | — |
 
 **States**
 
@@ -35,7 +35,7 @@ Navigation is the site menu. It aligns to the right of its container, leaving ro
 
 **Narrow screen**
 
-Below the \`md\` breakpoint the item row is replaced by a toggle button (hamburger/close icon). Opening it reveals the menu as an absolutely positioned panel anchored to the toggle button's right edge, sized to its own content (not stretched to the bar's width) — it floats over the page on a solid \`surface\` background (unlike the inline bar, which matches \`canvas\` since it doesn't overlap anything). The rest of the page dims and blurs behind it; closed by Escape, by picking an item, by the toggle button again, or by clicking the dimmed backdrop.
+Below the \`md\` breakpoint the item row is replaced by a toggle button (hamburger/close icon). Opening it reveals the menu as a panel spanning the full width of the nearest positioned ancestor, anchored right below the toggle button's row — it floats over the page on a solid \`surface\` background (unlike the inline bar, which matches \`canvas\` since it doesn't overlap anything). The rest of the page dims and blurs behind it, and page scroll locks while the menu is open (so the dimmed/blurred backdrop can't fall out of sync with scrolled content); closed by Escape, by picking an item, by the toggle button again, or by clicking the dimmed backdrop.
 
 **Tokens used:** \`canvas\` (the inline bar, matches the page background), \`surface\` (the floating mobile-menu panel, needs to stand out from the page behind it), \`line\` (mobile-menu panel border, decorative only), \`ink\` (also the dimmed/blurred backdrop, at low opacity), \`ink-muted\`, \`accent\`, \`text-body\`, \`font-sans\`.
 
