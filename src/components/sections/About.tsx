@@ -30,6 +30,10 @@ export function About() {
             that analytical, <span className="font-bold text-accent">people-first attitude</span>{" "}
             to every project.
           </p>
+
+          <p className="mt-2 inline-block -rotate-7 self-end font-marck text-heading font-normal text-accent">
+            Vitalia K.
+          </p>
         </div>
 
         <div className="relative mx-auto aspect-figure w-full max-w-card overflow-hidden bg-line lg:mx-0 lg:max-w-none">

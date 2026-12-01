@@ -21,7 +21,7 @@ Texts are reproduced unchanged from the lesson‑7 solutions.
 - **1440:** Same as 1024/768 — text block centered, CTA button below it, natural width.
 
 ### 3. About me (teaser) — id: `about`
-**Content:** Heading "About me" + description + photo.
+**Content:** Heading "About me" + description + handwritten signature note + photo.
 
 Description text:
 > A well-organized UI/UX designer, I structure information so it's clear and easy to use. Simplicity and convenience guide my design choices, along with inspiration from nature's brightness.
@@ -32,7 +32,9 @@ Description text:
 >
 > By education, I'm a teacher, economist and designer; newer to design, but I bring that analytical, people-first attitude to every project.
 
-**Composition:** three columns at 1024/1440 — title left, description in the middle, photo right. Stacked at 375/768 — title, then description, then photo.
+Below the description, a handwritten-style signature note "Vitalia K." set in `font-marck`/`text-heading` (`font-normal`, since Marck Script only has weight 400) and `accent`, tilted -7° (`-rotate-7`), aligned to the right of the description column. It sits in normal flow below the description text, not positioned against the page, so it stays below the text at every width.
+
+**Composition:** three columns at 1024/1440 — title left, description (+ signature note) in the middle, photo right. Stacked at 375/768 — title, then description (+ signature note), then photo.
 - **375:** Stacked: title, below it description, below that photo. Full screen width.
 - **768:** Same stacked order as 375.
 - **1024:** Three columns: title / description / photo.
