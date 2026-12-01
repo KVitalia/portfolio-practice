@@ -46,8 +46,10 @@ FormField is a text field with its caption shown above it. The caption is never 
 | \`placeholder\` | hint text shown in the empty field, in \`ink-muted\` | — |
 | \`defaultValue\` | initial field value (filled state) | — |
 | \`error\` | \`boolean\` | \`false\` |
-| \`errorText\` | message shown under the field, linked via \`aria-describedby\` while \`error\` is true | — |
+| \`errorText\` | message shown under the field, linked via \`aria-describedby\` while \`error\` is true (announced with a visually-hidden "Error: " prefix) | — |
 | \`disabled\` | \`boolean\` | \`false\` |
+| \`id\` | overrides the auto-generated field id — e.g. to link to it from an error summary | field's \`name\`, or an auto-generated id |
+| \`autoComplete\` | standard HTML autocomplete hint, passed straight through to the \`<input>\`/\`<textarea>\` | — |
 
 The \`fieldKind\` control below is a Storybook-only shortcut: it sets \`label\`, \`type\`/\`multiline\`, and \`placeholder\` together so you can see what the field is for at a glance. In code, set those props yourself (see below) — \`fieldKind\` isn't a real prop.
 
@@ -86,7 +88,18 @@ import { FormField } from "@/components/FormField";
   error
   errorText="Enter a valid email address."
 />
+
+<FormField
+  label="Email"
+  type="email"
+  id="application-email"
+  autoComplete="email"
+  error
+  errorText="Enter a valid email address."
+/>
 \`\`\`
+
+The \`id\` above lets an error summary link straight to this field (e.g. \`<a href="#application-email">\`); \`autoComplete\` is a standard HTML attribute passed straight through.
         `,
       },
     },

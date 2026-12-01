@@ -16,12 +16,12 @@ type FormFieldBaseProps = {
 type SingleLineProps = FormFieldBaseProps & {
   /** Renders a one-line `<input>`. This is the default — omit `multiline`. */
   multiline?: false;
-} & Omit<InputHTMLAttributes<HTMLInputElement>, "disabled" | "id">;
+} & Omit<InputHTMLAttributes<HTMLInputElement>, "disabled">;
 
 type MultilineProps = FormFieldBaseProps & {
   /** Renders a multi-line `<textarea>`, taller than the standard field. Use for longer free text (e.g. a message). */
   multiline: true;
-} & Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "disabled" | "id">;
+} & Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "disabled">;
 
 type FormFieldProps = SingleLineProps | MultilineProps;
 
@@ -62,14 +62,14 @@ const errorIcon = (multiline: boolean) => (
 export function FormField(formFieldProps: FormFieldProps) {
   const { label, error = false, errorText, disabled = false } = formFieldProps;
   const generatedId = useId();
-  const fieldId = formFieldProps.name ?? generatedId;
+  const fieldId = formFieldProps.id ?? formFieldProps.name ?? generatedId;
   const errorId = error && errorText ? `${fieldId}-error` : undefined;
 
   let field: ReactNode;
 
   if (formFieldProps.multiline) {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars -- stripped so `rest` excludes FormField-only props
-    const { multiline, label: _label, error: _error, errorText: _errorText, disabled: _disabled, className, onChange, onKeyDown, onPaste, ...rest } = formFieldProps;
+    const { multiline, label: _label, error: _error, errorText: _errorText, disabled: _disabled, id: _id, className, onChange, onKeyDown, onPaste, ...rest } = formFieldProps;
     field = (
       <textarea
         id={fieldId}
@@ -104,7 +104,7 @@ export function FormField(formFieldProps: FormFieldProps) {
     );
   } else {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars -- stripped so `rest` excludes FormField-only props
-    const { multiline, label: _label, error: _error, errorText: _errorText, disabled: _disabled, className, onChange, onKeyDown, onPaste, ...rest } = formFieldProps;
+    const { multiline, label: _label, error: _error, errorText: _errorText, disabled: _disabled, id: _id, className, onChange, onKeyDown, onPaste, ...rest } = formFieldProps;
     field = (
       <input
         id={fieldId}
@@ -150,6 +150,7 @@ export function FormField(formFieldProps: FormFieldProps) {
       </div>
       {errorId ? (
         <p id={errorId} className="text-caption text-danger">
+          <span className="sr-only">Error: </span>
           {errorText}
         </p>
       ) : null}
