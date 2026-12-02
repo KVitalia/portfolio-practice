@@ -41,7 +41,7 @@ Below the description, a handwritten-style signature note "Vitalia K." set in `f
 - **1440:** Same three-column layout as 1024.
 
 ### 4. Works — id: `works`
-**Content:** Section heading "Works" + 3 WorkCards (number, project name, picture, description/role/achieved).
+**Content:** Section heading "Works" + 3 WorkCards (number, project name, picture, summary).
 - **375:** Cards stacked one under another, centered horizontally. Each card's text block is 274px wide. (Pagination chevron deferred — not needed now.)
 - **768:** Same as 375 (stacked, centered).
 - **1024:** Three cards in a row, fixed card size.

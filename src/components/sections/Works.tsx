@@ -1,35 +1,36 @@
 import { WorkCard } from "../WorkCard";
-import cover from "@/assets/work-card-cover.png";
+import cafeCover from "@/assets/01-cafe-redesign.jpg";
+import mathAppCover from "@/assets/02-math-app.jpg";
+import landingCover from "@/assets/03-landing-page.jpg";
 
 type CaseItem = {
   number: string;
   title: string;
   summary: string;
-  role: string;
-  achieved: string;
+  image: typeof cafeCover;
 };
 
 const cases: CaseItem[] = [
   {
     number: "01",
-    title: "NAME",
-    summary: "Website redesign for a small business to simplify the booking journey.",
-    role: "Mapped the customer decision flow, redesigned the booking steps, built the prototype.",
-    achieved: "Shorter booking flow, clearer next steps, fewer drop-offs before checkout.",
+    title: "Website for park cafe",
+    summary:
+      "Website redesign for small cafe in the park. The visual content helps create a more engaging experience for visitors.",
+    image: cafeCover,
   },
   {
     number: "02",
     title: "APP for Students",
-    summary: "App design for students getting prepared for entry maths exams.",
-    role: "Created a Teacher persona, the flow to assign a task, and the persona's dashboard.",
-    achieved: "Clear flow for a Teacher persona, with the capability to complete the task.",
+    summary:
+      "App design for students getting prepared for entry maths exams, with clear tasks and progress tracking along the way.",
+    image: mathAppCover,
   },
   {
     number: "03",
-    title: "NAME",
-    summary: "Online store redesign to make browsing and checkout easier on mobile.",
-    role: "Defined the information architecture, redesigned product pages and checkout.",
-    achieved: "Simplified navigation and a shorter, clearer checkout flow.",
+    title: "Landing page for therapist",
+    summary:
+      "Landing page introduces the therapist's work in subtle ways which helps people to make first step towards self-understanding.",
+    image: landingCover,
   },
 ];
 
@@ -47,9 +48,7 @@ export function Works() {
               number={item.number}
               title={item.title}
               summary={item.summary}
-              role={item.role}
-              achieved={item.achieved}
-              image={cover}
+              image={item.image}
               imageAlt={`Cover picture of ${item.title}`}
             />
           ))}
