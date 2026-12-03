@@ -7,14 +7,14 @@
 Texts are reproduced unchanged from the lesson‑7 solutions.
 
 ### 1. Header / Navigation — id: `nav`
-**Content:** Logo wordmark "VITALIA KUMESKA" (links to the top of the page) + nav items Works/About/Services (in-page anchors `#works` / `#about` / `#services`) + "Write Me" button (links to `#get-in-touch`). Works and About do not have dedicated pages yet — the nav items currently point to same-page sections; the About and Works sections will be created later today/tomorrow.
+**Content:** Logo wordmark "VITALIA KUMESKA" (links to the top of the page) + nav items Works/About/Services/Contacts (in-page anchors `#works` / `#about` / `#services` / `#get-in-touch`). No separate CTA button — Contacts is a nav item like the others. Works and About do not have dedicated pages yet — the nav items currently point to same-page sections; the About and Works sections will be created later today/tomorrow.
 - **375:** Logo left, menu button right. Menu opens as a dropdown panel spanning the full width of the screen, below the nav bar, blurring content beneath; page scroll locks while the menu is open. Long logo name: font shrinks, can wrap to two lines.
 - **768:** Same as 1024/1440 — nav items in a line, no hamburger. (The hamburger/full-width-dropdown behavior from 375 only applies below 768, per the Navigation component's `md:` breakpoint in [CLAUDE.md](../CLAUDE.md).)
 - **1024:** Nav items in a line, left-aligned.
 - **1440:** Same as 1024.
 
 ### 2. Hero / First screen — id: `hero`
-**Content:** Headline "UX/UI design for small businesses and startup owners" + positioning paragraph ("I research how people decide to choose a small business, then structure the site around that decision, so owners turn more visitors into real clients.") + "View Cases" button. No photos — text-only hero, centered on the screen, capped at `max-w-field` (560px, ≤600px).
+**Content:** Headline "UX/UI design for small businesses and startup owners" + positioning paragraph ("I research how people decide to choose a small business, then structure the site around that decision, so owners turn more visitors into real clients.") + "Write Me" button (links to `#get-in-touch`). No photos — text-only hero, centered on the screen, capped at `max-w-field` (560px, ≤600px).
 - **375:** Text block centered, CTA button below it, full width (matching text block).
 - **768:** Text block centered, CTA button below it, at its own natural width (not stretched).
 - **1024:** Same as 768 — text block centered, CTA button below it, natural width.
@@ -76,7 +76,7 @@ List of services (right column): intro line "**What I can do for you:**", then e
 - **1440:** Same three-column layout as 1024.
 
 ### 6. Contact form — id: `get-in-touch`
-**Content:** Heading "Get in Touch" + subheading "Tell me about the project" + email/name/message fields + submit button ("Write Me"). Additional lines (e.g. a response-time line) will be added later these days.
+**Content:** Heading "Get in Touch" + subheading "Tell me about the project" + email/name/message fields + submit button ("Send your request"). Additional lines (e.g. a response-time line) will be added later these days.
 - **375:** One column; fields and button span full screen width.
 - **768:** One column; form width limited (exact value TBD).
 - **1024:** Title + form in one column. Fields restricted to a % of content area (TBD). Form centered within the same max-width container used elsewhere on the page.

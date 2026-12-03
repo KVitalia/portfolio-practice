@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { Button } from "../Button";
 import { Navigation } from "../Navigation";
 
 const navItems = [
   { label: "Works", href: "#works" },
   { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
+  { label: "Contacts", href: "#get-in-touch" },
 ];
 
 export function Header() {
@@ -17,10 +17,6 @@ export function Header() {
         </Link>
 
         <Navigation items={navItems} className="flex-1" />
-
-        <Button variant="secondary" href="#get-in-touch" className="shrink-0 whitespace-nowrap">
-          Write Me
-        </Button>
       </div>
     </header>
   );
