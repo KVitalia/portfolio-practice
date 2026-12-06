@@ -35,8 +35,8 @@ Below the description, a "More about me" link to `/about`, styled as the project
 **Content:** Section heading "Works" + 3 WorkCards (number, project name, picture, summary).
 - **375:** Cards stacked one under another, centered horizontally. Each card's text block is 274px wide. (Pagination chevron deferred — not needed now.)
 - **768:** Same as 375 (stacked, centered).
-- **1024:** Three cards in a row, fixed card size.
-- **1440:** Three cards in a row, same fixed size as 1024 — extra width becomes margin/whitespace around the row.
+- **1024:** Three cards in a row, each column sharing the row equally (card width scales with the viewport, capped at `max-w-card`/400px).
+- **1440:** Same equal-column row as 1024 — columns are wider since the container is wider, still capped at `max-w-card`.
 
 ### 4. Services (teaser) — id: `services`
 **Content:** Heading "Services" + introduction description (middle column) + list of services (right column, on the main page background — no separate card background).
@@ -83,7 +83,7 @@ List of services (right column): intro line "**What I can do for you:**", then e
 |---|---|---|---|
 | 1 | Hero | [Button.tsx](../src/components/Button.tsx) (`secondary`), raw `<h1>`/`<p>` (page layout, fine per CLAUDE) | No photos/images in this section anymore — removed along with the gradient-card/portrait composition. Text block is centered and capped at `max-w-field` (560px) at every breakpoint. |
 | 2 | About me | [src/components/sections/About.tsx](../src/components/sections/About.tsx) — 3-column grid at `lg`+ (title / description / photo), stacked below `lg`; raw `<Image>`/`<h2>`/`<p>` (page layout, fine per CLAUDE); `next/link` `Link` to `/about` styled with the project's standard inline-text-link classes (reused from Footer/AboutExperience) | Photo needed a new `aspect-figure` (3:4) token — the existing aspect tokens didn't fit the tall portrait crop; added to `@theme` and documented in CLAUDE.md. Column widths/gaps are an equal `grid-cols-3` split (exact widths still TBD per the General rules note below). |
-| 3 | Works | [WorkCard.tsx](../src/components/WorkCard.tsx) × 3 | The lesson‑7 spec's "274px" text-block width is an arbitrary pixel value — CLAUDE.md prohibits bracket/arbitrary values and this doesn't match any spacing or max-width token. |
+| 3 | Works | [WorkCard.tsx](../src/components/WorkCard.tsx) × 3 | The lesson‑7 spec's "274px" text-block width is an arbitrary pixel value — CLAUDE.md prohibits bracket/arbitrary values and this doesn't match any spacing or max-width token. At `lg`+ the grid divides the row into three equal `1fr` columns, so card width scales with the viewport (304px at 1024, 397px at 1440) rather than staying pixel-for-pixel fixed between breakpoints — both stay under the `max-w-card` cap, so this reads as an equal-share row, not a literal fixed-then-margin layout. |
 | 4 | Services | [src/components/sections/Services.tsx](../src/components/sections/Services.tsx) — 3-column grid at `lg`+ (title / description / service list), stacked below `lg`; raw `<h2>`/`<p>` (page layout, fine per CLAUDE); new `font-marck` token reusing the existing `text-heading` size step for the service subtitles | Column widths/gaps are an equal `grid-cols-3` split (exact widths still TBD per the General rules note below). The service list column no longer has its own background — it sits on the main page background. |
 | 5 | Contact form | [FormField.tsx](../src/components/FormField.tsx) × 3, [Button.tsx](../src/components/Button.tsx) (`main`, submit); `next/link` `Link` to `/contact` styled with the project's standard inline-text-link classes, gated behind a new `showContactsPageLink` prop on [Contacts.tsx](../src/components/sections/Contacts.tsx) | Matches the system well. Missing lines (e.g. response-time line) to be added later. |
 

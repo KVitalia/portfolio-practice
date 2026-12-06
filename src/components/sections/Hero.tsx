@@ -2,7 +2,7 @@ import { Button } from "../Button";
 
 export function Hero() {
   return (
-    <section className="flex w-full flex-col items-center px-6 py-8 text-center">
+    <section id="hero" className="flex w-full flex-col items-center px-6 py-8 text-center">
       <div className="flex max-w-field flex-col items-center gap-6">
         <h1 className="text-heading text-ink md:text-display">
           UX/UI design for small businesses and startup owners
