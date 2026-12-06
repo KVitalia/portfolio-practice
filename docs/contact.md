@@ -38,4 +38,4 @@
 - Channels: LinkedIn/Behance are placeholder links, matching the footer's existing placeholder treatment.
 
 **Resolved since the About page was added**
-- [AboutCta.tsx](../src/components/sections/AboutCta.tsx)'s "Write me" button now links to `/contact` instead of `/#get-in-touch`. The homepage contact-form section id was also renamed from `get-in-touch` to `contact` as part of this page's build, so the header nav Contacts item and the Hero "Write Me" button now point to `/#contact` / `#contact`.
+- [AboutCta.tsx](../src/components/sections/AboutCta.tsx)'s "Write me" button now links to `/contact` instead of `/#get-in-touch`. The homepage contact-form section id was also renamed from `get-in-touch` to `contact` as part of this page's build, so the Hero "Write Me" button points to `/#contact`. The header nav Contacts item points straight to `/contact` (a dedicated page, not a same-page anchor) — see [docs/layout.md](layout.md).
