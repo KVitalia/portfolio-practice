@@ -77,4 +77,5 @@ Each has a Storybook story (Controls panel) and a docs page under **Components**
 - Storybook tokens reference: [src/stories/Tokens.mdx](src/stories/Tokens.mdx)
 - Homepage section-by-section description (ids, content, responsive behavior, system mapping): [docs/homepage.md](docs/homepage.md)
 - About me page section-by-section description (ids, content, responsive behavior, system mapping): [docs/about.md](docs/about.md)
+- Contacts page section-by-section description (ids, content, responsive behavior, system mapping): [docs/contact.md](docs/contact.md)
 - Layout — header/footer, common to every page (ids, content, responsive behavior, system mapping): [docs/layout.md](docs/layout.md)

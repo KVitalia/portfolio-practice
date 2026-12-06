@@ -14,7 +14,7 @@ export function Hero() {
           visitors into real clients.
         </p>
 
-        <Button variant="secondary" href="#get-in-touch" className="w-full md:w-auto">
+        <Button variant="secondary" href="#contact" className="w-full md:w-auto">
           Write Me
         </Button>
       </div>

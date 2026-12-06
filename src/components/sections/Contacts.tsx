@@ -18,7 +18,7 @@ const initialContactFormState: ContactFormState = {
   sendError: false,
 };
 
-export function Contacts() {
+export function Contacts({ id }: { id?: string }) {
   const [state, formAction, pending] = useActionState(submitContactForm, initialContactFormState);
   const summaryRef = useRef<HTMLDivElement>(null);
   const errorEntries = Object.entries(state.errors) as [keyof typeof fieldLabels, string][];
@@ -31,7 +31,7 @@ export function Contacts() {
   }, [state]);
 
   return (
-    <section id="get-in-touch" className="w-full px-6 md:px-8">
+    <section id={id} className="w-full px-6 md:px-8">
       <div className="mx-auto flex w-full max-w-page flex-col items-center gap-8">
         <h2 className="w-full text-center text-display text-ink">Get in Touch</h2>
         <p className="text-lead text-ink-muted">Tell me about the project</p>

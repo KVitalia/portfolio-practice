@@ -13,10 +13,10 @@ export function Footer() {
         <h3 className="mt-8 text-heading text-ink">Let&apos;s Connect</h3>
 
         <a
-          href="mailto:vitalia@gmail.com"
+          href="mailto:vital24@gmail.com"
           className="text-lead text-ink hover:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
-          vitalia@gmail.com
+          vital24@gmail.com
         </a>
 
         <div className="mt-2 flex items-center gap-6">

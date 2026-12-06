@@ -10,8 +10,8 @@ export function AboutCta() {
             you&apos;re trying to achieve, I&apos;d love to hear from you.
           </p>
 
-          <Button variant="main" href="/#get-in-touch" className="w-full md:w-auto">
-            Write to me
+          <Button variant="main" href="/contact" className="w-full md:w-auto">
+            Write me
           </Button>
         </div>
       </div>

@@ -43,7 +43,7 @@ plus a quote below the list, in handwritten font (same `font-marck` treatment as
 
 ### 4. Call to action — id: `about-cta`
 
-**Content:** "If you'd like to talk through your project and figure out together what you're trying to achieve, I'd love to hear from you.", "Write to me" button → `/#get-in-touch` (the contact form on the homepage); once a dedicated Contacts page exists, the button leads to `/contact` instead.
+**Content:** "If you'd like to talk through your project and figure out together what you're trying to achieve, I'd love to hear from you.", "Write me" button → `/contact`.
 - **375:** Button stretches to the full screen width (a width change, not a size/state change) via `className="w-full md:w-auto"` on `Button` — no new component prop needed (same technique already used on the homepage Hero's button).
 - **768, 1024, 1440:** Button sized to the width of its text (not stretched).
 
@@ -67,7 +67,7 @@ plus a quote below the list, in handwritten font (same `font-marck` treatment as
 
 **Links to pages not yet in the project**
 - Experience: "LinkedIn" and "Behance" are placeholder links, matching the existing placeholder treatment in the footer ([docs/layout.md](layout.md)).
-- Call to action: links to `/#get-in-touch` (homepage contact form) for now; will switch to `/contact` once a dedicated Contacts page exists.
+- Call to action: links to `/contact` (see [docs/contact.md](contact.md)).
 
 **Verbatim text repeats**
 - Checked this page's copy against [docs/homepage.md](homepage.md) (Hero headline/positioning, About-teaser description, Services copy): no verbatim duplicate text found.

@@ -5,7 +5,7 @@
 Texts are reproduced unchanged from the lesson‑7 solutions.
 
 ### 1. Header / Navigation — id: `nav`
-**Content:** Logo wordmark "VITALIA KUMESKA" (links to the top of the page) + nav items Works/About/Services/Contacts (in-page anchors `/#works` / `/#about` / `/#services` / `/#get-in-touch`). No separate CTA button — Contacts is a nav item like the others. Works and About do not have dedicated pages yet — the nav items currently point to same-page sections; the About and Works sections will be created later today/tomorrow.
+**Content:** Logo wordmark "VITALIA KUMESKA" (links to the top of the page) + nav items Works/About/Services/Contacts (in-page anchors `/#works` / `/#about` / `/#services` / `/#contact`). No separate CTA button — Contacts is a nav item like the others. Works and About do not have dedicated pages yet — the nav items currently point to same-page sections; the About and Works sections will be created later today/tomorrow.
 - **375:** Logo left, menu button right. Menu opens as a dropdown panel spanning the full width of the screen, below the nav bar, blurring content beneath; page scroll locks while the menu is open. Long logo name: font shrinks, can wrap to two lines.
 - **768:** Same as 1024/1440 — nav items in a line, no hamburger. (The hamburger/full-width-dropdown behavior from 375 only applies below 768, per the Navigation component's `md:` breakpoint in [CLAUDE.md](../CLAUDE.md).)
 - **1024:** Nav items in a line, left-aligned.
