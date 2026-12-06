@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import photo from "@/assets/photo-me-with-bg.png";
 
 export function About() {
@@ -8,28 +9,25 @@ export function About() {
         <h2 className="text-display text-ink">About me</h2>
 
         <div className="flex flex-col gap-4">
-          <p className="text-lead text-ink-muted">
+          <p className="text-body text-ink-muted">
             A well-organized UI/UX designer, I structure information so it&apos;s{" "}
             <span className="font-bold text-accent">clear</span> and easy to use.{" "}
             <span className="font-bold text-accent">Simplicity</span> and convenience guide my
             design choices, along with inspiration from nature&apos;s brightness.
           </p>
 
-          <p className="text-lead text-ink-muted">
+          <p className="text-body text-ink-muted">
             When something&apos;s unclear, let&apos;s figure it out{" "}
             <span className="font-bold text-accent">together</span> — your input is just as
             welcome as mine.
           </p>
 
-          <p className="text-lead text-ink-muted">
-            <span className="font-bold text-accent">Empathy</span> matters most in my work.
-          </p>
-
-          <p className="text-lead text-ink-muted">
-            By education, I&apos;m a teacher, economist and designer; newer to design, but I bring
-            that analytical, <span className="font-bold text-accent">people-first attitude</span>{" "}
-            to every project.
-          </p>
+          <Link
+            href="/about"
+            className="self-start text-body text-accent underline decoration-dotted underline-offset-4 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            More about me
+          </Link>
 
           <p className="mt-2 inline-block -rotate-7 self-end font-marck text-heading font-normal text-accent">
             Vitalia K.

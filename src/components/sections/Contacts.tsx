@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef } from "react";
+import Link from "next/link";
 import { FormField } from "../FormField";
 import { Button } from "../Button";
 import { submitContactForm, type ContactFormState } from "./contactFormAction";
@@ -18,7 +19,7 @@ const initialContactFormState: ContactFormState = {
   sendError: false,
 };
 
-export function Contacts({ id }: { id?: string }) {
+export function Contacts({ id, showContactsPageLink }: { id?: string; showContactsPageLink?: boolean }) {
   const [state, formAction, pending] = useActionState(submitContactForm, initialContactFormState);
   const summaryRef = useRef<HTMLDivElement>(null);
   const errorEntries = Object.entries(state.errors) as [keyof typeof fieldLabels, string][];
@@ -114,6 +115,18 @@ export function Contacts({ id }: { id?: string }) {
               </div>
             </form>
           </>
+        ) : null}
+
+        {showContactsPageLink ? (
+          <p className="text-body text-ink-muted">
+            Other ways of communication — on the{" "}
+            <Link
+              href="/contact"
+              className="text-accent underline decoration-dotted underline-offset-4 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            >
+              &ldquo;Contacts&rdquo; page
+            </Link>
+          </p>
         ) : null}
       </div>
     </section>

@@ -32,6 +32,7 @@
 > 3. My inspiration comes from everyday life. Nature and animals are where I look most.
 > 4. I ask a lot of questions before I design anything. I'd rather understand the goal than guess at it.
 > 5. Collaboration and empathy is at the heart of how I work. I welcome your ideas as much as I bring my own.
+> 6. By education, I'm a teacher, economist and designer; newer to design, but I bring that analytical, people-first attitude to every project.
 
 plus a quote below the list, in handwritten font (same `font-marck` treatment as the homepage's signature note): "Creativity isn't the alternative to process; it's the result of people working together well." — Ed Catmull (co-founder of Pixar).
 

@@ -16,20 +16,16 @@ Header/Navigation (`nav`) and Footer (`footer`) are described in [docs/layout.md
 - **1440:** Same as 1024/768 — text block centered, CTA button below it, natural width.
 
 ### 2. About me (teaser) — id: `about`
-**Content:** Heading "About me" + description + handwritten signature note + photo.
+**Content:** Heading "About me" + description (now set at `text-body`, 16px, not `text-lead`) + a "More about me" link to `/about` + handwritten signature note + photo. The longer copy (experience, facts, CTA) lives on the dedicated About page ([docs/about.md](about.md)) — this teaser keeps the short description, link, signature, and photo.
 
 Description text:
 > A well-organized UI/UX designer, I structure information so it's clear and easy to use. Simplicity and convenience guide my design choices, along with inspiration from nature's brightness.
 >
 > When something's unclear, let's figure it out together — your input is just as welcome as mine.
->
-> Empathy matters most in my work.
->
-> By education, I'm a teacher, economist and designer; newer to design, but I bring that analytical, people-first attitude to every project.
 
-Below the description, a handwritten-style signature note "Vitalia K." set in `font-marck`/`text-heading` (`font-normal`, since Marck Script only has weight 400) and `accent`, tilted -7° (`-rotate-7`), aligned to the right of the description column. It sits in normal flow below the description text, not positioned against the page, so it stays below the text at every width.
+Below the description, a "More about me" link to `/about`, styled as the project's standard inline text link (`text-accent`, dotted underline — same treatment as the Footer's placeholder links, see [docs/layout.md](layout.md)), then the handwritten-style signature note "Vitalia K." set in `font-marck`/`text-heading` (`font-normal`, since Marck Script only has weight 400) and `accent`, tilted -7° (`-rotate-7`), aligned to the right of the description column. It sits in normal flow below the link, not positioned against the page, so it stays below the text at every width.
 
-**Composition:** three columns at 1024/1440 — title left, description (+ signature note) in the middle, photo right. Stacked at 375/768 — title, then description (+ signature note), then photo.
+**Composition:** three columns at 1024/1440 — title left, description (+ link + signature note) in the middle, photo right. Stacked at 375/768 — title, then description (+ link + signature note), then photo.
 - **375:** Stacked: title, below it description, below that photo. Full screen width.
 - **768:** Same stacked order as 375.
 - **1024:** Three columns: title / description / photo.
@@ -45,7 +41,7 @@ Below the description, a handwritten-style signature note "Vitalia K." set in `f
 ### 4. Services (teaser) — id: `services`
 **Content:** Heading "Services" + introduction description (middle column) + list of services (right column, on the main page background — no separate card background).
 
-Introduction description (middle column), with **research** and **meet your goals and your clients' needs** bolded in `accent` (same treatment as the About section's description):
+Introduction description (middle column, now set at `text-body`, 16px, not `text-lead`), with **research** and **meet your goals and your clients' needs** bolded in `accent` (same treatment as the About section's description):
 > I design UI/UX for websites, landing pages, and mobile apps.
 >
 > My process starts with **research** into your business and competitors, and into how your users behave, so I understand what will actually **meet your goals and your clients' needs**.
@@ -71,7 +67,7 @@ List of services (right column): intro line "**What I can do for you:**", then e
 - **1440:** Same three-column layout as 1024.
 
 ### 5. Contact form — id: `contact`
-**Content:** Heading "Get in Touch" + subheading "Tell me about the project" + email/name/message fields + submit button ("Send your request"). Additional lines (e.g. a response-time line) will be added later these days.
+**Content:** Heading "Get in Touch" + subheading "Tell me about the project" + email/name/message fields + submit button ("Send your request"). Below the form, a line "Other ways of communication — on the "Contacts" page" with a link to `/contact` (the dedicated Contacts page, see [docs/contact.md](contact.md)), styled as the project's standard inline text link. This line is specific to the homepage teaser — [src/components/sections/Contacts.tsx](../src/components/sections/Contacts.tsx) renders it only when passed `showContactsPageLink`, since the same component is reused unlabeled on `/contact` itself (via [ContactForm.tsx](../src/components/sections/ContactForm.tsx)), where linking back to itself wouldn't make sense.
 - **375:** One column; fields and button span full screen width.
 - **768:** One column; form width limited (exact value TBD).
 - **1024:** Title + form in one column. Fields restricted to a % of content area (TBD). Form centered within the same max-width container used elsewhere on the page.
@@ -86,10 +82,10 @@ List of services (right column): intro line "**What I can do for you:**", then e
 | # | Section | System components used | What's missing / not covered by the system |
 |---|---|---|---|
 | 1 | Hero | [Button.tsx](../src/components/Button.tsx) (`secondary`), raw `<h1>`/`<p>` (page layout, fine per CLAUDE) | No photos/images in this section anymore — removed along with the gradient-card/portrait composition. Text block is centered and capped at `max-w-field` (560px) at every breakpoint. |
-| 2 | About me | [src/components/sections/About.tsx](../src/components/sections/About.tsx) — 3-column grid at `lg`+ (title / description / photo), stacked below `lg`; raw `<Image>`/`<h2>`/`<p>` (page layout, fine per CLAUDE) | Photo needed a new `aspect-figure` (3:4) token — the existing aspect tokens didn't fit the tall portrait crop; added to `@theme` and documented in CLAUDE.md. Column widths/gaps are an equal `grid-cols-3` split (exact widths still TBD per the General rules note below). |
+| 2 | About me | [src/components/sections/About.tsx](../src/components/sections/About.tsx) — 3-column grid at `lg`+ (title / description / photo), stacked below `lg`; raw `<Image>`/`<h2>`/`<p>` (page layout, fine per CLAUDE); `next/link` `Link` to `/about` styled with the project's standard inline-text-link classes (reused from Footer/AboutExperience) | Photo needed a new `aspect-figure` (3:4) token — the existing aspect tokens didn't fit the tall portrait crop; added to `@theme` and documented in CLAUDE.md. Column widths/gaps are an equal `grid-cols-3` split (exact widths still TBD per the General rules note below). |
 | 3 | Works | [WorkCard.tsx](../src/components/WorkCard.tsx) × 3 | The lesson‑7 spec's "274px" text-block width is an arbitrary pixel value — CLAUDE.md prohibits bracket/arbitrary values and this doesn't match any spacing or max-width token. |
 | 4 | Services | [src/components/sections/Services.tsx](../src/components/sections/Services.tsx) — 3-column grid at `lg`+ (title / description / service list), stacked below `lg`; raw `<h2>`/`<p>` (page layout, fine per CLAUDE); new `font-marck` token reusing the existing `text-heading` size step for the service subtitles | Column widths/gaps are an equal `grid-cols-3` split (exact widths still TBD per the General rules note below). The service list column no longer has its own background — it sits on the main page background. |
-| 5 | Contact form | [FormField.tsx](../src/components/FormField.tsx) × 3, [Button.tsx](../src/components/Button.tsx) (`main`, submit) | Matches the system well. Missing lines (e.g. response-time line) to be added later. |
+| 5 | Contact form | [FormField.tsx](../src/components/FormField.tsx) × 3, [Button.tsx](../src/components/Button.tsx) (`main`, submit); `next/link` `Link` to `/contact` styled with the project's standard inline-text-link classes, gated behind a new `showContactsPageLink` prop on [Contacts.tsx](../src/components/sections/Contacts.tsx) | Matches the system well. Missing lines (e.g. response-time line) to be added later. |
 
 ## Comments
 

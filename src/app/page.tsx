@@ -11,7 +11,7 @@ export default function Home() {
       <About />
       <Works />
       <Services />
-      <Contacts id="contact" />
+      <Contacts id="contact" showContactsPageLink />
     </>
   );
 }

@@ -22,11 +22,11 @@ export function Services() {
         <h2 className="text-display text-ink">Services</h2>
 
         <div className="flex flex-col gap-4">
-          <p className="text-lead text-ink-muted">
+          <p className="text-body text-ink-muted">
             I design UI/UX for websites, landing pages, and mobile apps.
           </p>
 
-          <p className="text-lead text-ink-muted">
+          <p className="text-body text-ink-muted">
             My process starts with <span className="font-bold text-accent">research</span> into
             your business and competitors, and into how your users behave, so I understand what
             will actually{" "}
@@ -36,7 +36,7 @@ export function Services() {
             .
           </p>
 
-          <p className="text-lead text-ink-muted">
+          <p className="text-body text-ink-muted">
             From there, I structure everything into clear flows and bring it to life through
             drafts and mockups.
           </p>

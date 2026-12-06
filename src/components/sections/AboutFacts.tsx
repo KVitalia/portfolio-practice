@@ -4,6 +4,7 @@ const facts = [
   "My inspiration comes from everyday life. Nature and animals are where I look most.",
   "I ask a lot of questions before I design anything. I'd rather understand the goal than guess at it.",
   "Collaboration and empathy is at the heart of how I work. I welcome your ideas as much as I bring my own.",
+  "By education, I'm a teacher, economist and designer; newer to design, but I bring that analytical, people-first attitude to every project.",
 ];
 
 export function AboutFacts() {
