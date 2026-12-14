@@ -3,7 +3,7 @@ import { Navigation } from "../Navigation";
 
 const navItems = [
   { label: "Home", href: "/" },
-  { label: "Works", href: "/#works" },
+  { label: "Works", href: "/work" },
   { label: "About me", href: "/about" },
   { label: "Services", href: "/#services" },
   { label: "Contacts", href: "/contact" },

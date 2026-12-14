@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component: `
-WorkCard is a clickable case card. Number, title, cover picture, and summary are all visible at once. On hover or keyboard focus, the whole card scales up slightly, as if it were lifting toward the viewer. It's capped at \`max-w-card\` (400px) — it won't stretch full-width, so several fit side by side in a row (place them in a \`flex flex-wrap\` or \`grid\` container with a \`gap-*\` token).
+WorkCard is a clickable case card. Number, title, cover picture, and summary are all visible at once; role, year, and tags are shown too when given (e.g. on the \`/work\` list, which reads them from the CMS). On hover or keyboard focus, the whole card scales up slightly, as if it were lifting toward the viewer. It's capped at \`max-w-card\` (400px) — it won't stretch full-width, so several fit side by side in a row (place them in a \`flex flex-wrap\` or \`grid\` container with a \`gap-*\` token).
 
 **Parameters**
 
@@ -19,13 +19,17 @@ WorkCard is a clickable case card. Number, title, cover picture, and summary are
 | \`number\` | text, e.g. "01" | — |
 | \`title\` | text | — |
 | \`summary\` | text | — |
-| \`image\` | imported picture (from \`src/assets\`) | — |
+| \`image\` | imported picture (from \`src/assets\`), or a \`/public\` path string for CMS-managed covers | — |
 | \`imageAlt\` | alt text for the picture | — |
+| \`role\` | text, e.g. "UX/UI designer" — optional, shown with \`year\` | — |
+| \`year\` | number or text — optional, shown with \`role\` | — |
+| \`tags\` | list of short text labels — optional | — |
+| \`focalPoint\` | \`center\` \| \`top\` \| \`bottom\` \| \`left\` \| \`right\` \| \`top-left\` \| \`top-right\` \| \`bottom-left\` \| \`bottom-right\` — where the crop is anchored when the picture doesn't match \`aspect-cover\` | \`center\` |
 | \`href\` | destination of the card | — |
 
 **States**
 
-- Default — all content visible: number/title at \`text-lead\`, cover picture (\`aspect-cover\`), summary in \`ink-muted\`. Card border is \`line\`.
+- Default — all content visible: number/title at \`text-lead\`, cover picture (\`aspect-cover\`), role/year and tags (when given) and summary in \`ink-muted\`. Card border is \`line\`.
 - Hover — the whole card scales up slightly (\`scale-105\`), as if lifting toward the viewer. Border stays \`line\`.
 - Focus (keyboard) — the same scale-up, plus a 2px \`ink\` outline around the whole card (contrast well above 3:1 against \`canvas\` and \`surface\`).
 
@@ -58,6 +62,22 @@ import cover from "@/assets/some-cover.png";
     number: { control: "text" },
     title: { control: "text" },
     summary: { control: "text" },
+    role: { control: "text" },
+    year: { control: "text" },
+    focalPoint: {
+      control: "select",
+      options: [
+        "center",
+        "top",
+        "bottom",
+        "left",
+        "right",
+        "top-left",
+        "top-right",
+        "bottom-left",
+        "bottom-right",
+      ],
+    },
     href: { control: "text" },
   },
   args: {
@@ -66,6 +86,10 @@ import cover from "@/assets/some-cover.png";
     summary: "Website redesign for a small business to simplify the booking journey.",
     image: cover,
     imageAlt: "Cover picture of the case",
+    role: "UX/UI designer",
+    year: 2025,
+    tags: ["Web", "E-commerce"],
+    focalPoint: "center",
     href: "#",
   },
 } satisfies Meta<typeof WorkCard>;

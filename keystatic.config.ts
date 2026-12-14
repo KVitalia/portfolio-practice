@@ -79,7 +79,8 @@ export default config({
         }),
         cover: fields.image({
           label: "Cover image",
-          description: "The picture shown on the case's card.",
+          description:
+            "Shown as the wide banner at the top of the case's own page, and on the card too unless a separate Card image is set below.",
           directory: "public/images/work",
           publicPath: "/images/work/",
           validation: { isRequired: true },
@@ -87,8 +88,50 @@ export default config({
         coverAlt: fields.text({
           label: "Cover alt text",
           description:
-            "A short description of the cover image, read aloud by screen readers and shown if the image can't load.",
+            "A short description of the cover image (and the card image, if set), read aloud by screen readers and shown if the image can't load.",
           validation: { isRequired: true },
+        }),
+        cardImage: fields.image({
+          label: "Card image (optional)",
+          description:
+            "The card's crop (3:2) is much tighter than the banner's (16:9) — on a wide screenshot, nothing keeps both edges in frame at once. If the cover image doesn't work as a card no matter the focal point below, upload a separate picture cropped specifically for the card here (recommended export size: 1200×800px). Leave empty to just reuse the cover image.",
+          directory: "public/images/work",
+          publicPath: "/images/work/",
+          validation: { isRequired: false },
+        }),
+        cardFocalPoint: fields.select({
+          label: "Card focal point",
+          description:
+            "Crops the card image (or the cover image, if no card image is set above) to a short, wide card (3:2) on the works list and homepage. If it cuts off something important, pick which part of the image to keep instead of the default center.",
+          options: [
+            { label: "Center (default)", value: "center" },
+            { label: "Top", value: "top" },
+            { label: "Bottom", value: "bottom" },
+            { label: "Left", value: "left" },
+            { label: "Right", value: "right" },
+            { label: "Top left", value: "top-left" },
+            { label: "Top right", value: "top-right" },
+            { label: "Bottom left", value: "bottom-left" },
+            { label: "Bottom right", value: "bottom-right" },
+          ],
+          defaultValue: "center",
+        }),
+        heroFocalPoint: fields.select({
+          label: "Case page banner focal point",
+          description:
+            "The same cover image is also cropped to a wide banner (16:9) at the top of this case's own page. That crop is usually gentler than the card's, and may need a different setting. If it cuts off something important, pick which part of the image to keep instead of the default center.",
+          options: [
+            { label: "Center (default)", value: "center" },
+            { label: "Top", value: "top" },
+            { label: "Bottom", value: "bottom" },
+            { label: "Left", value: "left" },
+            { label: "Right", value: "right" },
+            { label: "Top left", value: "top-left" },
+            { label: "Top right", value: "top-right" },
+            { label: "Bottom left", value: "bottom-left" },
+            { label: "Bottom right", value: "bottom-right" },
+          ],
+          defaultValue: "center",
         }),
         caseText: fields.markdoc({
           label: "Case text",
