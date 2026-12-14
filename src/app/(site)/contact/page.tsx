@@ -6,6 +6,11 @@ import { ContactForm } from "@/components/sections/ContactForm";
 export const metadata: Metadata = {
   title: "Contacts — Vitalia Kumeska",
   description: "Get in touch with UX/UI designer Vitalia Kumeska.",
+  openGraph: {
+    title: "Contacts — Vitalia Kumeska",
+    description: "Get in touch with UX/UI designer Vitalia Kumeska.",
+    images: ["/og-default.jpg"],
+  },
 };
 
 export default function ContactPage() {

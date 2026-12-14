@@ -19,9 +19,16 @@ export async function generateMetadata({
 
   if (!work) return {};
 
+  const title = `${work.title} — Vitalia Kumeska`;
+
   return {
-    title: `${work.title} — Vitalia Kumeska`,
+    title,
     description: work.shortDescription,
+    openGraph: {
+      title,
+      description: work.shortDescription,
+      images: [work.ogImage],
+    },
   };
 }
 

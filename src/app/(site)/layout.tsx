@@ -5,8 +5,14 @@ import { Footer } from "@/components/sections/Footer";
 import "../globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portfolio-practice-blue.vercel.app"),
   title: "Vitalia Kumeska",
   description: "UX/UI design for small businesses and startup owners.",
+  openGraph: {
+    title: "Vitalia Kumeska",
+    description: "UX/UI design for small businesses and startup owners.",
+    images: ["/og-default.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

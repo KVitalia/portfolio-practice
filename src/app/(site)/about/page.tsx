@@ -7,6 +7,11 @@ import { AboutCta } from "@/components/sections/AboutCta";
 export const metadata: Metadata = {
   title: "About — Vitalia Kumeska",
   description: "UX/UI designer Vitalia Kumeska — background, experience, and how she works.",
+  openGraph: {
+    title: "About — Vitalia Kumeska",
+    description: "UX/UI designer Vitalia Kumeska — background, experience, and how she works.",
+    images: ["/og-default.jpg"],
+  },
 };
 
 export default function AboutPage() {

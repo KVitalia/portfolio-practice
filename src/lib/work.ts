@@ -38,6 +38,8 @@ export type WorkCase = WorkListItem & {
   /** Crop anchor for this case's own page banner (`aspect-band`, 16:9). */
   heroFocalPoint: CoverFocalPoint;
   projectLink: string | null;
+  /** Sharing image for this case's link previews — the dedicated OG image if set, otherwise the cover image. */
+  ogImage: string;
 };
 
 function toFocalPoint(value: unknown): CoverFocalPoint {
@@ -102,5 +104,6 @@ export async function getPublishedWork(slug: string): Promise<WorkCase | null> {
     cardFocalPoint: toFocalPoint(entry.cardFocalPoint),
     heroFocalPoint: toFocalPoint(entry.heroFocalPoint),
     projectLink: entry.projectLink,
+    ogImage: entry.ogImage || entry.cover,
   };
 }
