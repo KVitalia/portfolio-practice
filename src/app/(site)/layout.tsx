@@ -1,7 +1,9 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { istokWeb, marckScript, wixMadeforText } from "../fonts";
 import { Header } from "@/components/sections/Header";
 import { Footer } from "@/components/sections/Footer";
+import { PreviewBannerGate } from "@/components/sections/PreviewBannerGate";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -22,7 +24,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${istokWeb.variable} ${wixMadeforText.variable} ${marckScript.variable} h-full`}
     >
       <body className="min-h-full flex flex-col gap-section bg-canvas text-ink">
-        <Header />
+        <div className="flex flex-col">
+          <Suspense fallback={null}>
+            <PreviewBannerGate />
+          </Suspense>
+          <Header />
+        </div>
         <main className="flex flex-1 flex-col gap-section">{children}</main>
         <Footer />
       </body>

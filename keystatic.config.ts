@@ -23,6 +23,7 @@ export default config({
       entryLayout: "content",
       format: { contentField: "caseText" },
       columns: ["order", "draft"],
+      previewUrl: "/api/preview?slug={slug}",
       schema: {
         slug: fields.slug({
           name: {

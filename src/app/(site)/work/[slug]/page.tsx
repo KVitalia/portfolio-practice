@@ -1,8 +1,14 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { draftMode } from "next/headers";
 import { WorkCase } from "@/components/sections/WorkCase";
-import { getPublishedWork, getPublishedWorkSlugs, getPublishedWorks } from "@/lib/work";
+import {
+  getPublishedWork,
+  getPublishedWorkSlugs,
+  getPublishedWorks,
+  getPreviewWork,
+} from "@/lib/work";
 
 export async function generateStaticParams() {
   const slugs = await getPublishedWorkSlugs();
@@ -44,14 +50,15 @@ function CaseFallback() {
 
 async function WorkCaseContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const work = await getPublishedWork(slug);
+  const { isEnabled: isPreview } = await draftMode();
+  const work = isPreview ? await getPreviewWork(slug) : await getPublishedWork(slug);
 
   if (!work) notFound();
 
   const allWorks = await getPublishedWorks();
   const otherWorks = allWorks.filter((item) => item.slug !== slug);
 
-  return <WorkCase work={work} otherWorks={otherWorks} />;
+  return <WorkCase work={work} otherWorks={otherWorks} isPreview={isPreview} />;
 }
 
 export default function WorkCasePage({

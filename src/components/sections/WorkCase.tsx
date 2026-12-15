@@ -1,14 +1,16 @@
 import Image from "next/image";
 import { WorkCard, coverFocalPointClasses } from "../WorkCard";
-import { CaseContent } from "../CaseContent";
+import { CaseContent, PreviewCaseContent } from "../CaseContent";
 import type { WorkCase as WorkCaseEntry, WorkListItem } from "@/lib/work";
 
 type WorkCaseProps = {
   work: WorkCaseEntry;
   otherWorks: WorkListItem[];
+  /** Draft Mode is on — render the case body via `PreviewCaseContent` instead of the cached, published-only `CaseContent`. */
+  isPreview?: boolean;
 };
 
-export function WorkCase({ work, otherWorks }: WorkCaseProps) {
+export function WorkCase({ work, otherWorks, isPreview = false }: WorkCaseProps) {
   return (
     <>
       <section id="work-case" className="w-full px-6 md:px-8">
@@ -34,7 +36,11 @@ export function WorkCase({ work, otherWorks }: WorkCaseProps) {
             />
           </div>
 
-          <CaseContent slug={work.slug} />
+          {isPreview ? (
+            <PreviewCaseContent slug={work.slug} />
+          ) : (
+            <CaseContent slug={work.slug} />
+          )}
 
           {work.projectLink && (
             <a
