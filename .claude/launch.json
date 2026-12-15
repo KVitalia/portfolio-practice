@@ -9,6 +9,13 @@
       "autoPort": true
     },
     {
+      "name": "dev-github",
+      "runtimeExecutable": "/Users/vitaliia.kumeska/portfolio-practice/.claude/dev-github-with-node.sh",
+      "runtimeArgs": [],
+      "port": 3000,
+      "autoPort": true
+    },
+    {
       "name": "storybook",
       "runtimeExecutable": "/Users/vitaliia.kumeska/portfolio-practice/.claude/storybook-with-node.sh",
       "runtimeArgs": [],
