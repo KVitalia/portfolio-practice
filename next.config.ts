@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  allowedDevOrigins: ["127.0.0.1"],
   experimental: {
     // The site has two separate root layouts ((site) and /keystatic), so there's
     // no single layout Next can compose a 404 from for a totally unmatched URL —

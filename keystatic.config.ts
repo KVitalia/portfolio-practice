@@ -1,10 +1,17 @@
 import { config, fields, collection } from "@keystatic/core";
 
+// Live site: always GitHub mode, so cases can be edited directly on the deployed site.
+// Local dev: local mode by default (saves straight to files on disk); set
+// NEXT_PUBLIC_KEYSTATIC_GITHUB=1 when starting dev to switch to GitHub mode locally
+// (needed to create the GitHub App from the Keystatic admin's settings screen).
+const storage =
+  process.env.NODE_ENV === "development" &&
+  !process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB
+    ? ({ kind: "local" } as const)
+    : ({ kind: "github", repo: "KVitalia/portfolio-practice" } as const);
+
 export default config({
-  storage: {
-    // Local mode: saves straight to files on disk. Switch to GitHub storage later to edit from the live site.
-    kind: "local",
-  },
+  storage,
   ui: {
     brand: { name: "Vitalia Kumeska — Portfolio" },
   },
