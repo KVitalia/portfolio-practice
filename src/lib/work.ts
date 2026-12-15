@@ -1,6 +1,7 @@
 import { createReader } from "@keystatic/core/reader";
 import { createGitHubReader } from "@keystatic/core/reader/github";
 import { cookies } from "next/headers";
+import { cacheLife } from "next/cache";
 import keystaticConfig from "../../keystatic.config";
 
 /** Shared reader for the `work` collection — also used directly by `CaseContent` to render a case's body. */
@@ -111,6 +112,7 @@ function toWorkCase(
 /** Published work cases, sorted by their `order` field (ascending). */
 export async function getPublishedWorks(): Promise<WorkListItem[]> {
   "use cache";
+  cacheLife("minutes");
 
   const entries = await reader.collections.work.all();
 
@@ -135,6 +137,7 @@ export async function getPublishedWorks(): Promise<WorkListItem[]> {
 /** All published slugs, for `generateStaticParams`. */
 export async function getPublishedWorkSlugs(): Promise<string[]> {
   "use cache";
+  cacheLife("minutes");
 
   const works = await getPublishedWorks();
   return works.map((work) => work.slug);
@@ -143,6 +146,7 @@ export async function getPublishedWorkSlugs(): Promise<string[]> {
 /** A single published case's metadata, or `null` if it doesn't exist or is a draft. */
 export async function getPublishedWork(slug: string): Promise<WorkCase | null> {
   "use cache";
+  cacheLife("minutes");
 
   const entry = await reader.collections.work.read(slug);
 
