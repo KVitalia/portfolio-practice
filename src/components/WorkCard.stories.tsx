@@ -32,6 +32,8 @@ WorkCard is a clickable case card. Number, title, cover picture, and summary are
 - Default — all content visible: number/title at \`text-lead\`, cover picture (\`aspect-cover\`), role/year and tags (when given) and summary in \`ink-muted\`. Card border is \`line\`.
 - Hover — the whole card scales up slightly (\`scale-105\`), as if lifting toward the viewer. Border stays \`line\`.
 - Focus (keyboard) — the same scale-up, plus a 2px \`ink\` outline around the whole card (contrast well above 3:1 against \`canvas\` and \`surface\`).
+- Active (click/tap, mouse down) — scales down to \`95%\` (\`active:scale-95\`), distinct from both the resting and hover sizes, for brief press feedback.
+- All state transitions (hover, focus, active) animate over \`200ms\` (\`transition-transform duration-200\`) — short enough to read as immediate, long enough not to feel like a sudden jump.
 
 **Tokens used:** \`line\`, \`ink-muted\`, \`ink\`, \`surface\`, \`rounded-card\`, \`aspect-cover\`, \`text-lead\`, \`text-body\`, \`max-w-card\`.
 

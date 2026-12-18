@@ -32,7 +32,9 @@ Button triggers a single action, in-page, on submit, or a lower-emphasis navigat
 - Default — as above.
 - Hover — \`main\` and \`link\` dim slightly (\`brightness-95\`, keeps text contrast above 4.5:1); \`secondary\` fills with \`surface\`.
 - Focus (keyboard) — a 2px \`ink\` outline, offset from the button, visible on all variants (contrast well above 3:1 against \`canvas\` and \`surface\`).
-- Disabled — set with \`disabled\`, not the native \`disabled\` attribute: the button is marked \`aria-disabled\` and stays focusable, so keyboard and screen-reader users can still reach it. Pass \`disabledReason\`; it renders under the button and is linked to it with \`aria-describedby\` so screen readers announce why the action is unavailable.
+- Active (click/tap, mouse down) — scales down to \`95%\` (\`active:scale-95\`) for brief press feedback, on top of whatever hover/focus styling already applies.
+- Disabled — set with \`disabled\`, not the native \`disabled\` attribute: the button is marked \`aria-disabled\` and stays focusable, so keyboard and screen-reader users can still reach it. Pass \`disabledReason\`; it renders under the button and is linked to it with \`aria-describedby\` so screen readers announce why the action is unavailable. Hover/active are suppressed while disabled.
+- All state transitions (hover, focus, active) animate over \`150ms\` (Tailwind's default \`transition\` duration) — short enough to read as immediate, long enough not to feel like a sudden jump.
 
 **Tokens used:** \`accent\`, \`surface\`, \`ink\`, \`ink-muted\` (disabled explanation text), \`rounded-control\`, \`text-body\`, \`text-lead\`, \`text-caption\`.
 

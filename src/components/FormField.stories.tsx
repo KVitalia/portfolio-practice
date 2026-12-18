@@ -60,10 +60,12 @@ The \`fieldKind\` control below is a Storybook-only shortcut: it sets \`label\`,
 - Default — \`ink-muted\` border (contrast ~8:1 against \`surface\`, well above the 3:1 rule for non-text elements).
 - Hover — border darkens to \`ink\`.
 - Focus (keyboard) — a 2px \`ink\` outline, offset from the field, well above the 3:1 rule.
+- Active (mouse down, before focus lands) — border is \`ink\`, same as hover, so clicking into the field never shows a flash of the default border.
 - Filled — the field holds a value; styling is the same as default, only the content differs.
-- Error — border and the inline icon turn \`danger\`, and a message in \`danger\` appears under the field, linked to it with \`aria-describedby\` so screen readers announce it. The icon sits at the top of a \`multiline\` field instead of centered.
+- Error — border and the inline icon turn \`danger\`, and a message in \`danger\` appears under the field, linked to it with \`aria-describedby\` so screen readers announce it. The icon sits at the top of a \`multiline\` field instead of centered. Hover/active don't apply while \`error\` is true — the border stays \`danger\`.
 - Hint — when \`hint\` is set and \`error\` is false, it's shown under the field in \`ink-muted\`, linked via \`aria-describedby\` (e.g. "Up to 1000 characters" under a message field). Once \`error\` becomes true, \`errorText\` takes its place.
-- Disabled — set with \`disabled\`, not the native \`disabled\` attribute: the field is marked \`aria-disabled\` and stays focusable, but rejects typing and pasting, so keyboard and screen-reader users can still reach and hear it.
+- Disabled — set with \`disabled\`, not the native \`disabled\` attribute: the field is marked \`aria-disabled\` and stays focusable, but rejects typing and pasting, so keyboard and screen-reader users can still reach and hear it. Hover/active are suppressed while disabled.
+- Border-color transitions (hover, active) animate over \`150ms\` (Tailwind's default \`transition-colors\` duration) — short enough to read as immediate, long enough not to feel like a sudden jump.
 
 **Tokens used:** \`surface\`, \`ink\`, \`ink-muted\`, \`danger\`, \`rounded-control\`, \`text-caption\`, \`text-body\`.
 

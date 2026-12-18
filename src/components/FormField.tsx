@@ -29,11 +29,11 @@ type FormFieldProps = SingleLineProps | MultilineProps;
 
 const fieldClasses = (error: boolean, disabled: boolean, className?: string) =>
   [
-    "w-full rounded-control border bg-surface px-4 text-body text-ink transition-colors",
+    "w-full rounded-control border bg-surface px-4 text-body text-ink transition-colors duration-150",
     "placeholder:text-ink-muted",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
     error ? "border-danger pr-8" : "border-ink-muted",
-    disabled ? "cursor-not-allowed opacity-60" : !error ? "hover:border-ink" : "",
+    disabled ? "cursor-not-allowed opacity-60" : !error ? "hover:border-ink active:border-ink" : "",
     className,
   ]
     .filter(Boolean)
