@@ -2,6 +2,7 @@ import { WorkCard } from "../WorkCard";
 import { getPublishedWorks } from "@/lib/work";
 import { AnimatedWords } from "../AnimatedWords";
 import { ScrollReveal } from "../ScrollReveal";
+import { CardGridReveal } from "../CardGridReveal";
 
 export async function Works() {
   const works = (await getPublishedWorks()).slice(0, 3);
@@ -13,7 +14,7 @@ export async function Works() {
           <AnimatedWords text="Works" />
         </h2>
 
-        <div data-reveal="items" className="grid grid-cols-1 justify-items-center gap-6 lg:grid-cols-3">
+        <CardGridReveal className="grid grid-cols-1 justify-items-center gap-6 lg:grid-cols-3">
           {works.map((work) => (
             <WorkCard
               key={work.slug}
@@ -27,7 +28,7 @@ export async function Works() {
               className="opacity-0"
             />
           ))}
-        </div>
+        </CardGridReveal>
       </ScrollReveal>
     </section>
   );
