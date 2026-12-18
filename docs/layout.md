@@ -22,7 +22,7 @@ Texts are reproduced unchanged from the lesson‑7 solutions.
 
 | # | Section | System components used | What's missing / not covered by the system |
 |---|---|---|---|
-| 1 | Header / Navigation | [Navigation.tsx](../src/components/Navigation.tsx), [Button.tsx](../src/components/Button.tsx) (`secondary`), plain `<Link>` for logo (bespoke, not a system component) | Navigation component has no "shrink/wrap long logo name" behavior — that's Header's own job, and Header currently uses only fixed `text-lead`/`sm:text-heading`/`lg:text-display` steps, not a shrink-to-fit rule. |
+| 1 | Header / Navigation | [Navigation.tsx](../src/components/Navigation.tsx), [Button.tsx](../src/components/Button.tsx) (`secondary`), plain `<Link>` for logo (bespoke, not a system component) | Navigation component has no "shrink/wrap long logo name" behavior — that's Header's own job, and Header currently uses only fixed `text-heading`/`xl:text-display` steps (matching the footer logo's size through mobile and tablet, stepping up only at `xl`), not a shrink-to-fit rule. |
 | 2 | Footer | `next/link` for the logo and all five nav items, plain `<a>` for mailto/social (page layout, fine per CLAUDE) | Resume link is `href="#"` (placeholder); LinkedIn/Behance point to generic domains, not real profile URLs. Footer's nav items are a plain duplicate list, not a reuse of the Navigation component (Navigation's disclosure/collapse behavior doesn't apply here). |
 
 ## Comments

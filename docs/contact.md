@@ -6,8 +6,9 @@
 
 ### 1. Header — id: `contact-intro`
 
-**Content:** centered page title "Contacts" (`text-heading`, 32px).
-- **375, 768, 1024, 1440:** same — title centered, full width.
+**Content:** centered page title "Contacts" (`text-heading`/32px below `md`, `text-display`/56px from `md` up — matching the page-title size step used on every page, including the homepage Hero).
+- **375:** Title centered, full width, at `text-heading`.
+- **768, 1024, 1440:** Same, title steps up to `text-display`.
 
 ### 2. Channels — id: `contact-channels`
 
@@ -21,7 +22,7 @@
 
 ### 3. Form — id: `contact-form`
 
-**Content:** heading "Or I may suggest you write down here" (`text-lead`, centered), then the homepage contact form ([Contacts.tsx](../src/components/sections/Contacts.tsx)) reused unchanged below it. The form component itself carries no section id — the page assigns it: `contact` on the homepage, `contact-form` here.
+**Content:** heading "Or I may suggest you write down here" (`text-lead`, centered), then the homepage contact form ([Contacts.tsx](../src/components/sections/Contacts.tsx)) reused unchanged below it. The form component itself carries no section id — the page assigns it: `contact` on the homepage, `contact-form` here. Inside the form, the "Get in Touch" heading is `text-heading` (32px) — one step below the page's own title, so the page title stays the largest heading on the page.
 - **375, 768, 1024, 1440:** single column — heading, then form.
 
 ## Part 2 — System mapping (Plan + CLAUDE.md + Storybook)

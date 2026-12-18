@@ -19,7 +19,7 @@ export function WorkCase({ work, otherWorks, isPreview = false }: WorkCaseProps)
       <section id="work-case" className="w-full px-6 md:px-8">
         <FirstScreenReveal className="mx-auto flex w-full max-w-page flex-col gap-8">
           <div className="flex flex-col gap-4">
-            <h1 className="text-display text-ink">
+            <h1 className="text-heading text-ink md:text-display">
               <AnimatedWords text={work.title} />
             </h1>
             <p data-reveal="text" className="translate-y-4 text-body text-ink-muted opacity-0">
@@ -67,7 +67,7 @@ export function WorkCase({ work, otherWorks, isPreview = false }: WorkCaseProps)
       {otherWorks.length > 0 && (
         <section id="other-works" className="w-full px-6 md:px-8">
           <div className="mx-auto flex w-full max-w-page flex-col gap-8">
-            <h2 className="text-display text-ink">Other works</h2>
+            <h2 className="text-heading text-ink md:text-display">Other works</h2>
 
             <div className="grid grid-cols-1 justify-items-center gap-6 lg:grid-cols-3">
               {otherWorks.map((item) => (

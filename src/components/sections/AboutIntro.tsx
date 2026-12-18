@@ -8,10 +8,10 @@ export function AboutIntro() {
   return (
     <section id="about-intro" className="w-full px-6 md:px-8">
       <FirstScreenReveal
-        className="mx-auto flex w-full max-w-page flex-col gap-8"
+        className="mx-auto flex w-full max-w-page flex-col gap-section"
         order={["title", "label", "text", "photo"]}
       >
-        <h1 className="text-heading text-ink text-center">
+        <h1 className="text-heading text-ink text-center md:text-display">
           <AnimatedWords text="Designing clarity into digital products" />
         </h1>
 

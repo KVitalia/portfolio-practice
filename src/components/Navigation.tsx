@@ -183,7 +183,7 @@ export function Navigation({ items, className }: NavigationProps) {
         <div
           aria-hidden="true"
           onClick={() => setOpen(false)}
-          className="fixed inset-0 z-0 bg-ink/20 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-ink/20 backdrop-blur-sm lg:hidden"
         />
       ) : null}
 
@@ -192,7 +192,7 @@ export function Navigation({ items, className }: NavigationProps) {
         id={menuId}
         className={[
           open ? "flex" : "hidden",
-          "absolute inset-x-0 top-full z-10 w-full flex-col items-center gap-2 border border-line bg-surface p-4 lg:hidden",
+          "absolute inset-x-0 top-full z-50 w-full flex-col items-center gap-2 border border-line bg-surface p-4 lg:hidden",
         ].join(" ")}
       >
         {items.map((item) => (

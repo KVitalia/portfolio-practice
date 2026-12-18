@@ -1,4 +1,6 @@
 import { WorkCard } from "../WorkCard";
+import { AnimatedWords } from "../AnimatedWords";
+import { FirstScreenReveal } from "../FirstScreenReveal";
 import { getPublishedWorks } from "@/lib/work";
 
 export async function WorksList() {
@@ -6,8 +8,10 @@ export async function WorksList() {
 
   return (
     <section id="work-list" className="w-full px-6 md:px-8">
-      <div className="mx-auto flex w-full max-w-page flex-col gap-8">
-        <h1 className="text-center text-heading text-ink">Works</h1>
+      <FirstScreenReveal className="mx-auto flex w-full max-w-page flex-col gap-section" order={["title"]}>
+        <h1 className="text-center text-heading text-ink md:text-display">
+          <AnimatedWords text="Works" />
+        </h1>
 
         <div className="grid grid-cols-1 justify-items-center gap-6 lg:grid-cols-3">
           {works.map((work, index) => (
@@ -27,7 +31,7 @@ export async function WorksList() {
             />
           ))}
         </div>
-      </div>
+      </FirstScreenReveal>
     </section>
   );
 }

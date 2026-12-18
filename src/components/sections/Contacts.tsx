@@ -34,7 +34,7 @@ export function Contacts({ id, showContactsPageLink }: { id?: string; showContac
   return (
     <section id={id} className="w-full px-6 md:px-8">
       <div className="mx-auto flex w-full max-w-page flex-col items-center gap-8">
-        <h2 className="w-full text-center text-display text-ink">Get in Touch</h2>
+        <h2 className="w-full text-center text-heading text-ink">Get in Touch</h2>
         <p className="text-lead text-ink-muted">Tell me about the project</p>
 
         <p role="status" className="text-body text-ink">
