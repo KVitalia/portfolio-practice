@@ -1,22 +1,27 @@
 import Image from "next/image";
 import Link from "next/link";
 import photo from "@/assets/photo-me-with-bg.png";
+import { AnimatedWords } from "../AnimatedWords";
+import { ScrollReveal } from "../ScrollReveal";
+import { PixelGrid } from "../PixelGrid";
 
 export function About() {
   return (
     <section id="about" className="w-full px-6 md:px-8">
-      <div className="mx-auto grid w-full max-w-page grid-cols-1 items-start gap-8 lg:grid-cols-3">
-        <h2 className="text-display text-ink">About me</h2>
+      <ScrollReveal className="mx-auto grid w-full max-w-page grid-cols-1 items-start gap-8 lg:grid-cols-3">
+        <h2 className="text-display text-ink">
+          <AnimatedWords text="About me" />
+        </h2>
 
         <div className="flex flex-col gap-4">
-          <p className="text-body text-ink-muted">
+          <p data-reveal="text" className="translate-y-4 text-body text-ink-muted opacity-0">
             A well-organized UI/UX designer, I structure information so it&apos;s{" "}
             <span className="font-bold text-accent">clear</span> and easy to use.{" "}
             <span className="font-bold text-accent">Simplicity</span> and convenience guide my
             design choices, along with inspiration from nature&apos;s brightness.
           </p>
 
-          <p className="text-body text-ink-muted">
+          <p data-reveal="text" className="translate-y-4 text-body text-ink-muted opacity-0">
             When something&apos;s unclear, let&apos;s figure it out{" "}
             <span className="font-bold text-accent">together</span> — your input is just as
             welcome as mine.
@@ -24,12 +29,16 @@ export function About() {
 
           <Link
             href="/about"
-            className="self-start text-body text-accent underline decoration-dotted underline-offset-4 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            data-reveal="buttons"
+            className="translate-y-4 self-start text-body text-accent opacity-0 underline decoration-dotted underline-offset-4 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             More about me
           </Link>
 
-          <p className="mt-2 inline-block -rotate-7 self-end font-marck text-heading font-normal text-accent">
+          <p
+            data-reveal="text"
+            className="mt-2 inline-block -rotate-7 translate-y-4 self-end font-marck text-heading font-normal text-accent opacity-0"
+          >
             Vitalia K.
           </p>
         </div>
@@ -42,8 +51,9 @@ export function About() {
             sizes="(min-width: 1024px) 33vw, 100vw"
             className="object-cover"
           />
+          <PixelGrid />
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ScrollReveal } from "../ScrollReveal";
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -17,8 +18,8 @@ const socialLinks = [
 export function Footer() {
   return (
     <footer id="footer" className="w-full px-6 pb-section text-center md:px-8">
-      <div className="mx-auto w-full max-w-page">
-        <div className="w-full border-t border-line" />
+      <ScrollReveal className="mx-auto w-full max-w-page">
+        <div data-reveal="line" className="w-full origin-left scale-x-0 border-t border-line" />
 
         <div className="flex flex-col items-center gap-8 pt-8 xl:flex-row xl:items-center xl:justify-between xl:gap-6">
           <Link
@@ -36,12 +37,12 @@ export function Footer() {
               vital24@gmail.com
             </a>
 
-            <div className="flex flex-col items-center gap-4 md:flex-row md:gap-6">
+            <div data-reveal="items" className="flex flex-col items-center gap-4 md:flex-row md:gap-6">
               {socialLinks.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
-                  className="text-body text-accent underline decoration-dotted underline-offset-4 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  className="translate-y-4 text-body text-accent opacity-0 underline decoration-dotted underline-offset-4 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 >
                   {link.label}
                 </a>
@@ -49,19 +50,22 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="flex flex-col items-center gap-4 md:flex-row md:flex-wrap md:justify-center md:gap-x-6 md:gap-y-2">
+          <div
+            data-reveal="items"
+            className="flex flex-col items-center gap-4 md:flex-row md:flex-wrap md:justify-center md:gap-x-6 md:gap-y-2"
+          >
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-body text-ink-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                className="translate-y-4 text-body text-ink-muted opacity-0 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
                 {item.label}
               </Link>
             ))}
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </footer>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const links = [
   { label: "LinkedIn", href: "https://linkedin.com" },
@@ -27,6 +28,7 @@ function CopyIcon({ className }: { className: string }) {
 
 export function ContactChannels() {
   const [copied, setCopied] = useState(false);
+  const scope = useScrollReveal<HTMLDivElement>();
 
   async function handleCopy() {
     try {
@@ -39,8 +41,13 @@ export function ContactChannels() {
 
   return (
     <section id="contact-channels" className="w-full px-6 md:px-8">
-      <div className="mx-auto flex w-full max-w-page flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-        <p className="text-lead text-ink-muted lg:w-1/4">Tell me about the project or just write</p>
+      <div
+        ref={scope}
+        className="mx-auto flex w-full max-w-page flex-col gap-8 lg:flex-row lg:items-center lg:justify-between"
+      >
+        <p data-reveal="text" className="translate-y-4 text-lead text-ink-muted opacity-0 lg:w-1/4">
+          Tell me about the project or just write
+        </p>
 
         <div className="flex flex-col items-start gap-4">
           <div className="flex items-center gap-2">
@@ -63,12 +70,12 @@ export function ContactChannels() {
             </span>
           </div>
 
-          <div className="flex items-center gap-6">
+          <div data-reveal="items" className="flex items-center gap-6">
             {links.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="text-body text-accent underline decoration-dotted underline-offset-4 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                className="translate-y-4 text-body text-accent opacity-0 underline decoration-dotted underline-offset-4 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
                 {link.label}
               </a>
@@ -76,7 +83,10 @@ export function ContactChannels() {
           </div>
         </div>
 
-        <p className="bg-surface px-4 py-3 text-lead text-ink lg:whitespace-nowrap">
+        <p
+          data-reveal="text"
+          className="translate-y-4 bg-surface px-4 py-3 text-lead text-ink opacity-0 lg:whitespace-nowrap"
+        >
           I will respond within one business day
         </p>
       </div>

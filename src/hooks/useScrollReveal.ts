@@ -1,0 +1,95 @@
+"use client";
+
+import { useRef } from "react";
+import { gsap, useGSAP } from "@/lib/gsap";
+
+type RevealRole = "line" | "title" | "text" | "items" | "buttons" | "photo";
+
+/** Start time (seconds) for each role. */
+const SLOT_START_TIMES: Record<RevealRole, number> = {
+  line: 0,
+  title: 0.25,
+  text: 0.55,
+  items: 0.85,
+  buttons: 1.15,
+  photo: 1.3,
+};
+
+/**
+ * Plays a once-only entrance for whichever of these pieces exist inside the
+ * returned scope ref, triggered when the scope scrolls into view (not on
+ * page load, unlike `useFirstScreenReveal`):
+ * - a divider (`data-reveal="line"`) draws left to right (`scaleX`, needs
+ *   `origin-left scale-x-0` in the server-rendered markup)
+ * - heading words (`data-reveal-word`, via `AnimatedWords`) stagger in
+ * - body text / buttons (`data-reveal="text" | "buttons"`) fade up
+ * - list/card items: tag the shared container `data-reveal="items"` — each
+ *   direct child (already `opacity-0 translate-y-4` in the markup) staggers
+ *   in one after another; a scope can contain more than one such container
+ * - a photo's pixel grid (`data-reveal-pixel`, via `PixelGrid`) dissolves away
+ *
+ * Each element's own tween lasts 0.5–0.8s. Everything must already be hidden
+ * in the server-rendered markup so nothing flashes before it scrolls into
+ * view. Plays once per element and never reverses (`once: true`), so
+ * scrolling back up — or returning to the page later — always shows the
+ * final, revealed state; anything already on screen on load reveals
+ * immediately without needing a scroll.
+ */
+export function useScrollReveal<T extends HTMLElement = HTMLDivElement>() {
+  const scope = useRef<T>(null);
+
+  useGSAP(
+    () => {
+      const root = scope.current;
+      if (!root) return;
+
+      const line = root.querySelectorAll('[data-reveal="line"]');
+      const words = root.querySelectorAll("[data-reveal-word]");
+      const text = root.querySelectorAll('[data-reveal="text"]');
+      const buttons = root.querySelectorAll('[data-reveal="buttons"]');
+      const itemGroups = root.querySelectorAll('[data-reveal="items"]');
+      const pixels = root.querySelectorAll("[data-reveal-pixel]");
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        if (line.length) gsap.set(line, { scaleX: 1 });
+        if (words.length) gsap.set(words, { opacity: 1, y: 0 });
+        if (text.length) gsap.set(text, { opacity: 1, y: 0 });
+        if (buttons.length) gsap.set(buttons, { opacity: 1, y: 0 });
+        itemGroups.forEach((group) => gsap.set(group.children, { opacity: 1, y: 0 }));
+        if (pixels.length) gsap.set(pixels, { display: "none" });
+        return;
+      }
+
+      const tl = gsap.timeline({
+        defaults: { ease: "power2.out" },
+        scrollTrigger: { trigger: root, start: "top 85%", once: true },
+      });
+
+      if (line.length) tl.to(line, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, SLOT_START_TIMES.line);
+      if (words.length) {
+        tl.to(words, { opacity: 1, y: 0, duration: 0.6, stagger: { amount: 0.4 } }, SLOT_START_TIMES.title);
+      }
+      if (text.length) tl.to(text, { opacity: 1, y: 0, duration: 0.6, stagger: 0.1 }, SLOT_START_TIMES.text);
+      itemGroups.forEach((group, groupIndex) => {
+        tl.to(
+          group.children,
+          { opacity: 1, y: 0, duration: 0.6, stagger: 0.12 },
+          SLOT_START_TIMES.items + groupIndex * 0.15,
+        );
+      });
+      if (buttons.length) {
+        tl.to(buttons, { opacity: 1, y: 0, duration: 0.6, stagger: 0.1 }, SLOT_START_TIMES.buttons);
+      }
+      if (pixels.length) {
+        tl.to(
+          pixels,
+          { display: "none", duration: 0, stagger: { amount: 0.6, from: "random" } },
+          SLOT_START_TIMES.photo,
+        );
+      }
+    },
+    { scope },
+  );
+
+  return scope;
+}

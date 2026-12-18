@@ -3,6 +3,7 @@ import { WorkCard, coverFocalPointClasses } from "../WorkCard";
 import { CaseContent, PreviewCaseContent } from "../CaseContent";
 import { AnimatedWords } from "../AnimatedWords";
 import { FirstScreenReveal } from "../FirstScreenReveal";
+import { ScrollReveal } from "../ScrollReveal";
 import { PixelGrid } from "../PixelGrid";
 import type { WorkCase as WorkCaseEntry, WorkListItem } from "@/lib/work";
 
@@ -66,10 +67,12 @@ export function WorkCase({ work, otherWorks, isPreview = false }: WorkCaseProps)
 
       {otherWorks.length > 0 && (
         <section id="other-works" className="w-full px-6 md:px-8">
-          <div className="mx-auto flex w-full max-w-page flex-col gap-8">
-            <h2 className="text-heading text-ink md:text-display">Other works</h2>
+          <ScrollReveal className="mx-auto flex w-full max-w-page flex-col gap-8">
+            <h2 className="text-heading text-ink md:text-display">
+              <AnimatedWords text="Other works" />
+            </h2>
 
-            <div className="grid grid-cols-1 justify-items-center gap-6 lg:grid-cols-3">
+            <div data-reveal="items" className="grid grid-cols-1 justify-items-center gap-6 lg:grid-cols-3">
               {otherWorks.map((item) => (
                 <WorkCard
                   key={item.slug}
@@ -83,10 +86,11 @@ export function WorkCase({ work, otherWorks, isPreview = false }: WorkCaseProps)
                   year={item.year}
                   tags={item.tags}
                   focalPoint={item.cardFocalPoint}
+                  className="translate-y-4 opacity-0"
                 />
               ))}
             </div>
-          </div>
+          </ScrollReveal>
         </section>
       )}
     </>
