@@ -65,3 +65,18 @@
 body {
   background: var(--color-canvas);
 }
+
+/* Page-transition crossfade (see PageTransition.tsx) */
+::view-transition {
+  /* the transition overlay would otherwise swallow clicks mid-animation */
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

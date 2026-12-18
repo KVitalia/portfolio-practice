@@ -5,6 +5,7 @@ import { Header } from "@/components/sections/Header";
 import { Footer } from "@/components/sections/Footer";
 import { PreviewBannerGate } from "@/components/sections/PreviewBannerGate";
 import { ScrollTriggerRefresh } from "@/components/ScrollTriggerRefresh";
+import { PageTransition } from "@/components/PageTransition";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -34,7 +35,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </Suspense>
           <Header />
         </div>
-        <main className="flex flex-1 flex-col gap-section">{children}</main>
+        <main className="flex flex-1 flex-col gap-section">
+          <Suspense fallback={null}>
+            <PageTransition>{children}</PageTransition>
+          </Suspense>
+        </main>
         <Footer />
       </body>
     </html>
