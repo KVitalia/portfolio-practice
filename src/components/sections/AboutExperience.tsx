@@ -31,7 +31,7 @@ export function AboutExperience() {
               <a
                 key={link.label}
                 href={link.href}
-                className="translate-y-4 text-body text-accent opacity-0 underline decoration-dotted underline-offset-4 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                className="text-body text-accent opacity-0 underline decoration-dotted underline-offset-4 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
                 {link.label}
               </a>

@@ -21,7 +21,7 @@ export function AboutFacts() {
         <div className="flex flex-col gap-6 md:col-span-3">
           <ol data-reveal="items" className="flex list-decimal flex-col gap-4 pl-6 text-body text-ink">
             {facts.map((fact) => (
-              <li key={fact} className="translate-y-4 opacity-0">
+              <li key={fact} className="opacity-0">
                 {fact}
               </li>
             ))}

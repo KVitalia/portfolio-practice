@@ -24,7 +24,7 @@ export async function Works() {
               image={work.cardImage}
               imageAlt={work.coverAlt}
               focalPoint={work.cardFocalPoint}
-              className="translate-y-4 opacity-0"
+              className="opacity-0"
             />
           ))}
         </div>

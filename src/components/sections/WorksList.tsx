@@ -30,7 +30,7 @@ export async function WorksList() {
                 tags={work.tags}
                 focalPoint={work.cardFocalPoint}
                 priority={index === 0}
-                className="translate-y-4 opacity-0"
+                className="opacity-0"
               />
             ))}
           </div>

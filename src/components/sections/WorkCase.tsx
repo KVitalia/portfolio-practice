@@ -86,7 +86,7 @@ export function WorkCase({ work, otherWorks, isPreview = false }: WorkCaseProps)
                   year={item.year}
                   tags={item.tags}
                   focalPoint={item.cardFocalPoint}
-                  className="translate-y-4 opacity-0"
+                  className="opacity-0"
                 />
               ))}
             </div>

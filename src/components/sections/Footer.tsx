@@ -3,7 +3,7 @@ import { ScrollReveal } from "../ScrollReveal";
 
 const navItems = [
   { label: "Home", href: "/" },
-  { label: "Works", href: "/#works" },
+  { label: "Works", href: "/work" },
   { label: "About me", href: "/about" },
   { label: "Services", href: "/#services" },
   { label: "Contacts", href: "/contact" },
@@ -42,7 +42,7 @@ export function Footer() {
                 <a
                   key={link.label}
                   href={link.href}
-                  className="translate-y-4 text-body text-accent opacity-0 underline decoration-dotted underline-offset-4 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  className="text-body text-accent opacity-0 underline decoration-dotted underline-offset-4 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 >
                   {link.label}
                 </a>
@@ -58,7 +58,7 @@ export function Footer() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="translate-y-4 text-body text-ink-muted opacity-0 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                className="text-body text-ink-muted opacity-0 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
                 {item.label}
               </Link>

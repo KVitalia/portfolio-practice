@@ -82,7 +82,7 @@ export function Contacts({ id, showContactsPageLink }: { id?: string; showContac
               </div>
 
               <div data-reveal="items" className="flex flex-col gap-6">
-                <div className="translate-y-4 opacity-0">
+                <div className="opacity-0">
                   <FormField
                     label={fieldLabels.name}
                     id="name"
@@ -95,7 +95,7 @@ export function Contacts({ id, showContactsPageLink }: { id?: string; showContac
                   />
                 </div>
 
-                <div className="translate-y-4 opacity-0">
+                <div className="opacity-0">
                   <FormField
                     label={fieldLabels.email}
                     id="email"
@@ -108,7 +108,7 @@ export function Contacts({ id, showContactsPageLink }: { id?: string; showContac
                   />
                 </div>
 
-                <div className="translate-y-4 opacity-0">
+                <div className="opacity-0">
                   <FormField
                     label={fieldLabels.message}
                     id="message"

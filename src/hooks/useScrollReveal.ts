@@ -24,8 +24,12 @@ const SLOT_START_TIMES: Record<RevealRole, number> = {
  * - heading words (`data-reveal-word`, via `AnimatedWords`) stagger in
  * - body text / buttons (`data-reveal="text" | "buttons"`) fade up
  * - list/card items: tag the shared container `data-reveal="items"` — each
- *   direct child (already `opacity-0 translate-y-4` in the markup) staggers
- *   in one after another; a scope can contain more than one such container
+ *   direct child (already `opacity-0` in the markup) staggers in one after
+ *   another; a scope can contain more than one such container. Opacity only
+ *   (no `y`/transform) — a card like `WorkCard` has its own hover/focus
+ *   `scale` transform, and any inline `transform` GSAP leaves behind (even a
+ *   no-op `translate(0,0)`) permanently outranks that CSS `:hover` rule,
+ *   silently breaking the hover effect once the reveal completes.
  * - a photo's pixel grid (`data-reveal-pixel`, via `PixelGrid`) dissolves away
  *
  * Each element's own tween lasts 0.5–0.8s. Everything must already be hidden
@@ -55,7 +59,7 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>() {
         if (words.length) gsap.set(words, { opacity: 1, y: 0 });
         if (text.length) gsap.set(text, { opacity: 1, y: 0 });
         if (buttons.length) gsap.set(buttons, { opacity: 1, y: 0 });
-        itemGroups.forEach((group) => gsap.set(group.children, { opacity: 1, y: 0 }));
+        itemGroups.forEach((group) => gsap.set(group.children, { opacity: 1 }));
         if (pixels.length) gsap.set(pixels, { display: "none" });
         return;
       }
@@ -73,7 +77,7 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>() {
       itemGroups.forEach((group, groupIndex) => {
         tl.to(
           group.children,
-          { opacity: 1, y: 0, duration: 0.6, stagger: 0.12 },
+          { opacity: 1, duration: 0.6, stagger: 0.12 },
           SLOT_START_TIMES.items + groupIndex * 0.15,
         );
       });

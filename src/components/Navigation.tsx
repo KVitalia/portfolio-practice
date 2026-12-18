@@ -58,9 +58,11 @@ function MenuIcon({ open }: { open: boolean }) {
  * Site navigation menu.
  *
  * The current page is detected via `usePathname` (not a prop): an item is
- * "active" when its `href` has no `#` fragment and matches the pathname
- * exactly, so page links (`/`, `/about`, `/contact`) can be marked current
- * while same-page section anchors (`/#works`, `/#services`) never are.
+ * "active" when its `href` has no `#` fragment and either matches the
+ * pathname exactly or is a path prefix of it (so `/work` stays active on
+ * `/work/some-case`; `/` only matches the homepage exactly, since every
+ * path is technically prefixed by it), while same-page section anchors
+ * (`/#works`, `/#services`) are never marked current.
  *
  * On a wide screen (`lg` and up, 1024px) the items show as a plain
  * horizontal row. Below that they collapse into a disclosure button (W3C
@@ -80,10 +82,23 @@ export function Navigation({ items, className }: NavigationProps) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const pathname = usePathname();
+  // Navigation lives in the root layout, shared by every route. With
+  // `cacheComponents` enabled, the initial render can come from a cached/
+  // prerendered shell whose `usePathname()` value doesn't match the real
+  // browser URL (see Next's usePathname docs, "Cache Components" /
+  // "Avoid hydration mismatch" sections) — that showed up as the active nav
+  // item sometimes staying wrong after a client-side navigation. Re-syncing
+  // from an effect guarantees it always reflects the actual current route.
+  const [activePathname, setActivePathname] = useState(pathname);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
+    // Syncs from the external router state (usePathname), not derived from
+    // props/state — Next's own documented fix for stale usePathname() under
+    // cacheComponents (see the comment on activePathname above).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setActivePathname(pathname);
     setOpen(false);
   }, [pathname]);
 
@@ -136,7 +151,12 @@ export function Navigation({ items, className }: NavigationProps) {
   }, [open]);
 
   function isActive(href: string) {
-    return !href.includes("#") && href === pathname;
+    if (href.includes("#") || !activePathname) return false;
+    // "/" only matches the homepage exactly — otherwise it would match
+    // every path as a prefix. Every other item also covers its own
+    // sub-pages (e.g. "/work" stays active on "/work/some-case").
+    if (href === "/") return activePathname === "/";
+    return activePathname === href || activePathname.startsWith(`${href}/`);
   }
 
   function itemClasses(href: string, mobile: boolean) {

@@ -4,6 +4,7 @@ import { istokWeb, marckScript, wixMadeforText } from "../fonts";
 import { Header } from "@/components/sections/Header";
 import { Footer } from "@/components/sections/Footer";
 import { PreviewBannerGate } from "@/components/sections/PreviewBannerGate";
+import { ScrollTriggerRefresh } from "@/components/ScrollTriggerRefresh";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -24,6 +25,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${istokWeb.variable} ${wixMadeforText.variable} ${marckScript.variable} h-full`}
     >
       <body className="min-h-full flex flex-col gap-section bg-canvas text-ink">
+        <Suspense fallback={null}>
+          <ScrollTriggerRefresh />
+        </Suspense>
         <div className="flex flex-col">
           <Suspense fallback={null}>
             <PreviewBannerGate />

@@ -50,10 +50,10 @@ export function ContactChannels() {
         </p>
 
         <div className="flex flex-col items-start gap-4">
-          <div className="flex items-center gap-2">
+          <div data-reveal="items" className="flex items-center gap-2">
             <a
               href="mailto:vital24@gmail.com"
-              className="text-lead font-bold text-ink hover:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              className="text-lead font-bold text-ink opacity-0 hover:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
               vital24@gmail.com
             </a>
@@ -61,11 +61,11 @@ export function ContactChannels() {
               type="button"
               onClick={handleCopy}
               aria-label="Copy mail"
-              className="text-ink hover:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              className="text-ink opacity-0 hover:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
               <CopyIcon className="size-6" />
             </button>
-            <span role="status" className="text-caption text-ink-muted">
+            <span role="status" className="text-caption text-ink-muted opacity-0">
               {copied ? "Copied" : null}
             </span>
           </div>
@@ -75,7 +75,7 @@ export function ContactChannels() {
               <a
                 key={link.label}
                 href={link.href}
-                className="translate-y-4 text-body text-accent opacity-0 underline decoration-dotted underline-offset-4 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                className="text-body text-accent opacity-0 underline decoration-dotted underline-offset-4 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
                 {link.label}
               </a>

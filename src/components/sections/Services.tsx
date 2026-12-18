@@ -53,7 +53,7 @@ export function Services() {
           </p>
           <div data-reveal="items" className="flex flex-col gap-6">
             {services.map(({ title, description }) => (
-              <div key={title} className="flex translate-y-4 flex-col gap-2 opacity-0">
+              <div key={title} className="flex flex-col gap-2 opacity-0">
                 <p className="font-marck text-heading font-normal text-accent">{title}</p>
                 <p className="text-body text-ink-muted">{description}</p>
               </div>
