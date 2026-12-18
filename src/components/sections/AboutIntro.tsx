@@ -1,23 +1,31 @@
 import Image from "next/image";
 import photo from "@/assets/photo.png";
+import { AnimatedWords } from "../AnimatedWords";
+import { FirstScreenReveal } from "../FirstScreenReveal";
+import { PixelGrid } from "../PixelGrid";
 
 export function AboutIntro() {
   return (
     <section id="about-intro" className="w-full px-6 md:px-8">
-      <div className="mx-auto flex w-full max-w-page flex-col gap-8">
+      <FirstScreenReveal
+        className="mx-auto flex w-full max-w-page flex-col gap-8"
+        order={["title", "label", "text", "photo"]}
+      >
         <h1 className="text-heading text-ink text-center">
-          Designing clarity into digital products
+          <AnimatedWords text="Designing clarity into digital products" />
         </h1>
 
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-5">
-          <h2 className="text-heading text-ink lg:col-span-1">About me</h2>
+          <h2 data-reveal="label" className="translate-y-4 text-heading text-ink opacity-0 lg:col-span-1">
+            About me
+          </h2>
 
           <div className="flex min-w-0 flex-col gap-4 lg:col-span-2">
-            <p className="font-marck text-heading font-normal text-accent">
+            <p data-reveal="label" className="translate-y-4 font-marck text-heading font-normal text-accent opacity-0">
               Hi, I am Vitalia Kumeska
             </p>
 
-            <p className="text-body text-ink">
+            <p data-reveal="text" className="translate-y-4 text-body text-ink opacity-0">
               I&apos;m a UX/UI designer who got here by paying attention: to how online products
               work, why companies choose one path over another, and how those choices shape
               demand and business growth. That curiosity now drives my process. I organize
@@ -35,9 +43,10 @@ export function AboutIntro() {
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"
             />
+            <PixelGrid />
           </div>
         </div>
-      </div>
+      </FirstScreenReveal>
     </section>
   );
 }

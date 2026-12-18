@@ -1,6 +1,9 @@
 import Image from "next/image";
 import { WorkCard, coverFocalPointClasses } from "../WorkCard";
 import { CaseContent, PreviewCaseContent } from "../CaseContent";
+import { AnimatedWords } from "../AnimatedWords";
+import { FirstScreenReveal } from "../FirstScreenReveal";
+import { PixelGrid } from "../PixelGrid";
 import type { WorkCase as WorkCaseEntry, WorkListItem } from "@/lib/work";
 
 type WorkCaseProps = {
@@ -14,14 +17,18 @@ export function WorkCase({ work, otherWorks, isPreview = false }: WorkCaseProps)
   return (
     <>
       <section id="work-case" className="w-full px-6 md:px-8">
-        <div className="mx-auto flex w-full max-w-page flex-col gap-8">
+        <FirstScreenReveal className="mx-auto flex w-full max-w-page flex-col gap-8">
           <div className="flex flex-col gap-4">
-            <h1 className="text-display text-ink">{work.title}</h1>
-            <p className="text-body text-ink-muted">
+            <h1 className="text-display text-ink">
+              <AnimatedWords text={work.title} />
+            </h1>
+            <p data-reveal="text" className="translate-y-4 text-body text-ink-muted opacity-0">
               {work.role} · {work.year}
             </p>
             {work.tags.length > 0 && (
-              <p className="text-caption text-ink-muted">{work.tags.join(", ")}</p>
+              <p data-reveal="label" className="translate-y-4 text-caption text-ink-muted opacity-0">
+                {work.tags.join(", ")}
+              </p>
             )}
           </div>
 
@@ -34,6 +41,7 @@ export function WorkCase({ work, otherWorks, isPreview = false }: WorkCaseProps)
               priority
               className={`object-cover ${coverFocalPointClasses[work.heroFocalPoint]}`}
             />
+            <PixelGrid />
           </div>
 
           {isPreview ? (
@@ -47,12 +55,13 @@ export function WorkCase({ work, otherWorks, isPreview = false }: WorkCaseProps)
               href={work.projectLink}
               target="_blank"
               rel="noreferrer"
-              className="text-body text-accent underline decoration-dotted underline-offset-4 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              data-reveal="buttons"
+              className="translate-y-4 text-body text-accent underline decoration-dotted underline-offset-4 opacity-0 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
               View the project
             </a>
           )}
-        </div>
+        </FirstScreenReveal>
       </section>
 
       {otherWorks.length > 0 && (

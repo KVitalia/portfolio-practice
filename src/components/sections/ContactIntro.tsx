@@ -1,9 +1,14 @@
+import { AnimatedWords } from "../AnimatedWords";
+import { FirstScreenReveal } from "../FirstScreenReveal";
+
 export function ContactIntro() {
   return (
     <section id="contact-intro" className="w-full px-6 md:px-8">
-      <div className="mx-auto w-full max-w-page">
-        <h1 className="text-center text-heading text-ink">Contacts</h1>
-      </div>
+      <FirstScreenReveal className="mx-auto w-full max-w-page">
+        <h1 className="text-center text-heading text-ink">
+          <AnimatedWords text="Contacts" />
+        </h1>
+      </FirstScreenReveal>
     </section>
   );
 }
