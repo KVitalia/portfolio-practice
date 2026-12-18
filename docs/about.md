@@ -14,6 +14,8 @@
 - **1024:** Title centered above; subtitle (narrow) / greeting+text (wide) / photo (wide) in three columns.
 - **1440:** Same three-column layout as 1024.
 
+**Animation:** this is the page's first-screen entrance ([useFirstScreenReveal.ts](../src/hooks/useFirstScreenReveal.ts) via `FirstScreenReveal`), order `["title", "label", "text", "photo", "handwritten"]`. The greeting ("Hi, I am Vitalia Kumeska") uses the `"handwritten"` role rather than the ordinary label fade: it's placed last in the sequence (after the photo's pixel-dissolve), and instead of fading in, it wipes left-to-right via `clip-path`, reading as if it were being written in the moment the rest of the screen has finished revealing. Same role/mechanism as the homepage signature (see [docs/homepage.md](homepage.md)).
+
 ### 2. Experience — id: `about-experience`
 
 **Content:** subtitle "What I worked with", text: "Before design, I spent time importing interior items for private clients furnishing homes in different countries. That work taught me self-discipline and attention to detail, and sharpened my ability to set clear tasks and carry them through to results. During my studies I worked across a real mix of projects: a landing page for a psychotherapist, a mobile app for students preparing for exams, a redesign for a cafe's website, and a site for a Ukrainian eco-brand selling personal care products, vitamins, and supplements. Each project asked something different of me, and I moved between Figma, Framer, Adobe, and Useberry to meet it.", links "LinkedIn" and "Behance" (placeholder targets, same treatment as the footer's placeholder links in [docs/layout.md](layout.md)) below the text.

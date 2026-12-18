@@ -34,6 +34,7 @@ Every reveal hook looks for the same small set of tags inside its scope, and eve
 | `data-reveal="line"` | A decorative divider | `scaleX` 0→1 ("drawn" left to right) |
 | `data-reveal="items"` on a container | A short list/row (its direct children are the items) | children fade (+ slide, *unless* a child has its own hover transform — see the CardGridReveal row below) in sequence, all keyed to the container's own position |
 | `data-reveal-pixel` (via `PixelGrid`) | One tile of a photo's cover mosaic | pops to `display:none`, staggered in random order, dissolving the mosaic into the photo underneath |
+| `data-reveal="handwritten"` | A short `font-marck` script line (a signature, a handwritten-style greeting) | wipes left-to-right via `clip-path` instead of fading — reads as if being written in the moment. Opt-in only (not in either hook's default order); needs `inline-block` and the hidden state `style={{ clipPath: "inset(0 100% 0 0)" }}` in the server markup, since there's no Tailwind token for an arbitrary clip-path inset |
 
 `AnimatedWords` (splits a title into per-word spans) and `PixelGrid` (renders the mosaic overlay as a sibling after the `<Image>`, inside its `relative overflow-hidden` container) are presentational, server-safe components — they don't need `"use client"` themselves, only the reveal hook that later animates their output does.
 

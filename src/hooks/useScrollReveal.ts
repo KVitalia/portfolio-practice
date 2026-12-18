@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 
-type RevealRole = "line" | "title" | "text" | "items" | "buttons" | "photo";
+type RevealRole = "line" | "title" | "text" | "items" | "buttons" | "photo" | "handwritten";
 
 /** Start time (seconds) for each role. */
 const SLOT_START_TIMES: Record<RevealRole, number> = {
@@ -13,6 +13,7 @@ const SLOT_START_TIMES: Record<RevealRole, number> = {
   items: 0.85,
   buttons: 1.15,
   photo: 1.3,
+  handwritten: 1.6,
 };
 
 /**
@@ -31,6 +32,10 @@ const SLOT_START_TIMES: Record<RevealRole, number> = {
  *   no-op `translate(0,0)`) permanently outranks that CSS `:hover` rule,
  *   silently breaking the hover effect once the reveal completes.
  * - a photo's pixel grid (`data-reveal-pixel`, via `PixelGrid`) dissolves away
+ * - `data-reveal="handwritten"` (a signature or other short `font-marck`
+ *   script text): wipes left-to-right via `clip-path` instead of fading, as
+ *   if being written in the moment — needs `inline-block` and the hidden
+ *   state `style={{ clipPath: "inset(0 100% 0 0)" }}` in the server markup.
  *
  * Each element's own tween lasts 0.5–0.8s. Everything must already be hidden
  * in the server-rendered markup so nothing flashes before it scrolls into
@@ -53,6 +58,7 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>() {
       const buttons = root.querySelectorAll('[data-reveal="buttons"]');
       const itemGroups = root.querySelectorAll('[data-reveal="items"]');
       const pixels = root.querySelectorAll("[data-reveal-pixel]");
+      const handwritten = root.querySelectorAll('[data-reveal="handwritten"]');
 
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         if (line.length) gsap.set(line, { scaleX: 1 });
@@ -61,6 +67,7 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>() {
         if (buttons.length) gsap.set(buttons, { opacity: 1, y: 0 });
         itemGroups.forEach((group) => gsap.set(group.children, { opacity: 1 }));
         if (pixels.length) gsap.set(pixels, { display: "none" });
+        if (handwritten.length) gsap.set(handwritten, { clipPath: "inset(0 0% 0 0)" });
         return;
       }
 
@@ -90,6 +97,9 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>() {
           { display: "none", duration: 0, stagger: { amount: 0.6, from: "random" } },
           SLOT_START_TIMES.photo,
         );
+      }
+      if (handwritten.length) {
+        tl.to(handwritten, { clipPath: "inset(0 0% 0 0)", duration: 1, ease: "power1.inOut" }, SLOT_START_TIMES.handwritten);
       }
     },
     { scope },

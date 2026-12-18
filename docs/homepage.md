@@ -25,6 +25,8 @@ Description text:
 
 Below the description, a "More about me" link to `/about`, styled as the project's standard inline text link (`text-accent`, dotted underline — same treatment as the Footer's placeholder links, see [docs/layout.md](layout.md)), then the handwritten-style signature note "Vitalia K." set in `font-marck`/`text-heading` (`font-normal`, since Marck Script only has weight 400) and `accent`, tilted -7° (`-rotate-7`), aligned to the right of the description column. It sits in normal flow below the link, not positioned against the page, so it stays below the text at every width.
 
+The signature animates in with the `data-reveal="handwritten"` role (see [useScrollReveal.ts](../src/hooks/useScrollReveal.ts)): instead of the usual fade, it wipes left-to-right via `clip-path` as the section scrolls into view, reading as if it were being signed in the moment rather than just appearing — it's the last thing in the section to reveal (after the heading, description, and link).
+
 **Composition:** three columns at 1024/1440 — title left, description (+ link + signature note) in the middle, photo right. Stacked at 375/768 — title, then description (+ link + signature note), then photo.
 - **375:** Stacked: title, below it description, below that photo. Full screen width.
 - **768:** Same stacked order as 375.

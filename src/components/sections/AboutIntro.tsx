@@ -9,7 +9,7 @@ export function AboutIntro() {
     <section id="about-intro" className="w-full px-6 md:px-8">
       <FirstScreenReveal
         className="mx-auto flex w-full max-w-page flex-col gap-section"
-        order={["title", "label", "text", "photo"]}
+        order={["title", "label", "text", "photo", "handwritten"]}
       >
         <h1 className="text-heading text-ink text-center md:text-display">
           <AnimatedWords text="Designing clarity into digital products" />
@@ -21,7 +21,11 @@ export function AboutIntro() {
           </h2>
 
           <div className="flex min-w-0 flex-col gap-4 lg:col-span-2">
-            <p data-reveal="label" className="translate-y-4 font-marck text-heading font-normal text-accent opacity-0">
+            <p
+              data-reveal="handwritten"
+              className="inline-block font-marck text-heading font-normal text-accent"
+              style={{ clipPath: "inset(0 100% 0 0)" }}
+            >
               Hi, I am Vitalia Kumeska
             </p>
 

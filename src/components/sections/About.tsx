@@ -36,8 +36,9 @@ export function About() {
           </Link>
 
           <p
-            data-reveal="text"
-            className="mt-2 inline-block -rotate-7 translate-y-4 self-end font-marck text-heading font-normal text-accent opacity-0"
+            data-reveal="handwritten"
+            className="mt-2 inline-block -rotate-7 self-end font-marck text-heading font-normal text-accent"
+            style={{ clipPath: "inset(0 100% 0 0)" }}
           >
             Vitalia K.
           </p>
