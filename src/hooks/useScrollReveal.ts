@@ -68,7 +68,7 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>() {
         if (text.length) gsap.set(text, { opacity: 1, y: 0 });
         if (buttons.length) gsap.set(buttons, { opacity: 1, y: 0 });
         itemGroups.forEach((group) => gsap.set(group.children, { opacity: 1 }));
-        if (pixels.length) gsap.set(pixels, { display: "none" });
+        if (pixels.length) gsap.set(pixels, { opacity: 0 });
         if (handwritten.length) gsap.set(handwritten, { clipPath: HANDWRITTEN_CLIP_VISIBLE });
         return;
       }
@@ -94,9 +94,12 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>() {
         tl.to(buttons, { opacity: 1, y: 0, duration: 0.6, stagger: 0.1 }, SLOT_START_TIMES.buttons);
       }
       if (pixels.length) {
+        // Opacity, not `display: none` — a compositor-only change, so the
+        // tile's box never changes geometry and can't register as a layout
+        // shift (CLS), unlike toggling `display`.
         tl.to(
           pixels,
-          { display: "none", duration: 0, stagger: { amount: 0.6, from: "random" } },
+          { opacity: 0, duration: 0, stagger: { amount: 0.6, from: "random" } },
           SLOT_START_TIMES.photo,
         );
       }

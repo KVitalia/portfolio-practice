@@ -61,7 +61,7 @@ export function useFirstScreenReveal<T extends HTMLElement = HTMLDivElement>(
         if (groups.title.length) gsap.set(groups.title, { opacity: 1, y: 0 });
         if (groups.text.length) gsap.set(groups.text, { opacity: 1, y: 0 });
         if (groups.buttons.length) gsap.set(groups.buttons, { opacity: 1, y: 0 });
-        if (groups.photo.length) gsap.set(groups.photo, { display: "none" });
+        if (groups.photo.length) gsap.set(groups.photo, { opacity: 0 });
         if (groups.handwritten.length) gsap.set(groups.handwritten, { clipPath: HANDWRITTEN_CLIP_VISIBLE });
         return;
       }
@@ -90,9 +90,12 @@ export function useFirstScreenReveal<T extends HTMLElement = HTMLDivElement>(
             break;
           case "photo":
             // Mirrors Osmo's pixelated-image-reveal: each tile pops to
-            // `display: none` instantly, but their start times are staggered
-            // in random order, so the mosaic dissolves into the photo.
-            tl.to(elements, { display: "none", duration: 0, stagger: { amount: 0.3, from: "random" } }, at);
+            // `opacity: 0` instantly, but their start times are staggered
+            // in random order, so the mosaic dissolves into the photo. Uses
+            // opacity rather than `display: none` so the tile's box never
+            // changes geometry — a compositor-only change that can't
+            // register as a layout shift (CLS), unlike toggling `display`.
+            tl.to(elements, { opacity: 0, duration: 0, stagger: { amount: 0.3, from: "random" } }, at);
             break;
           case "handwritten":
             tl.to(elements, { clipPath: HANDWRITTEN_CLIP_VISIBLE, duration: 1, ease: "power1.inOut" }, at);

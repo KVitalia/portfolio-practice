@@ -20,6 +20,13 @@
       "runtimeExecutable": "/Users/vitaliia.kumeska/portfolio-practice/.claude/storybook-with-node.sh",
       "runtimeArgs": [],
       "port": 6006
+    },
+    {
+      "name": "prod",
+      "runtimeExecutable": "/Users/vitaliia.kumeska/portfolio-practice/.claude/start-with-node.sh",
+      "runtimeArgs": [],
+      "port": 3000,
+      "autoPort": true
     }
   ]
 }
