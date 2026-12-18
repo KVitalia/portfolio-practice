@@ -73,8 +73,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(*),
-  ::view-transition-new(*),
+  /* ::view-transition-group is the positional/size interpolation (movement,
+     scaling) between the old and new snapshot — suppressed. ::view-transition-
+     old/new is the plain opacity crossfade itself — kept, it's a fade in
+     place, not motion. */
   ::view-transition-group(*) {
     animation-duration: 0s !important;
     animation-delay: 0s !important;

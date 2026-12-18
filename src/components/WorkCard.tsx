@@ -69,8 +69,8 @@ export function WorkCard({
     <a
       className={[
         "block w-full max-w-card rounded-card border border-line bg-surface p-4 transition-transform duration-200 ease-out",
-        "hover:scale-105 active:scale-95",
-        "focus-visible:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
+        "motion-safe:hover:scale-105 motion-safe:active:scale-95",
+        "motion-safe:focus-visible:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
         className,
       ]
         .filter(Boolean)

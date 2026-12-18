@@ -117,7 +117,7 @@ export function Button({
   const sharedClassName = [
     "inline-flex items-center justify-center gap-2 rounded-control font-sans transition duration-150",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
-    disabled ? "opacity-60 cursor-not-allowed" : [hoverClasses[variant], "active:scale-95"].join(" "),
+    disabled ? "opacity-60 cursor-not-allowed" : [hoverClasses[variant], "motion-safe:active:scale-95"].join(" "),
     sizeClasses[size],
     variantClasses[variant],
     className,
