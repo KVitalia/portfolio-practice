@@ -24,7 +24,24 @@
 - **1024:** Same two-column layout as 768.
 - **1440:** Same two-column layout as 768.
 
-### 3. Interesting facts about me — id: `about-facts`
+### 3. Tools — id: `about-tools`
+
+**Content:** subtitle "Tools I work with", 5 tool icons with name labels below: Figma, Framer, Adobe Creative Suite, Useberry, Miro. Icons are generic abstract glyphs (clover, diamond, circle, star, 2×2 grid) rather than reproductions of the tools' actual logos/trademarks — identity comes from the label under each icon, same convention as the GSAP CodePen "Proximity scale grid" demo this section's interaction was modeled on.
+
+**Composition:** two columns — subtitle (left) / icon grid (right) — activating at `md` (768), same breakpoint and `grid-cols-5` share as Experience (subtitle `col-span-2`, grid `col-span-3`). The icon grid itself is `grid-cols-2` (base) / `md:grid-cols-3`, with each item given a small alternating rotation (`rotate-1`/`rotate-2`/`rotate-3`, alternating sign) and vertical offset (`mt-2`/`mt-6`/`mt-8`, from the approved spacing steps) for a deliberately scattered, non-uniform feel — all via static Tailwind classes (not GSAP), so it never fights the proximity-scale animation below.
+- **375:** Stacked: subtitle, then a 2-column icon grid.
+- **768:** Two columns; subtitle left, 3-column icon grid right.
+- **1024:** Same two-column layout as 768.
+- **1440:** Same two-column layout as 768.
+
+**Animation — a new, section-specific pattern (not part of the site's three documented reveal systems):**
+- Entrance still goes through the standard `useScrollReveal` (`data-reveal="items"` on the icon list) — the whole grid fades in on scroll like every other section, `once: true`.
+- On top of that, [useProximityScale.ts](../src/hooks/useProximityScale.ts) adds a persistent pointer-driven interaction: every `pointermove` over the section, each icon (`[data-proximity-icon]`) scales up (via `gsap.quickTo`, up to 1.4×) the closer the cursor gets to it, within a 160px radius, and eases back to 1× on `pointerleave`. This is GSAP-driven rather than a Tailwind `hover:` class because it depends on cursor distance to *multiple* elements at once, not a single element's own `:hover` state.
+- The rotation/offset scatter classes live on the `<li>`; the scale animation targets the inner icon `<span>` only — different elements, so the static CSS rotation is never at risk of being permanently overridden by a GSAP inline transform (the failure mode described in the `site-animations` skill).
+- **Reduced motion:** the hook checks `prefers-reduced-motion: reduce` before attaching any pointer listener at all (same pattern as the other reveal hooks) — under reduced motion, icons simply stay at their static scale with no pointer-tracking wired up, consistent with the site's "no scaling under reduced motion" policy.
+- This component is the one place in the site using a continuous, cursor-tracked GSAP animation rather than the first-screen/scroll-reveal/card-grid vocabulary — worth knowing if it's used as a reference for a future section.
+
+### 4. Interesting facts about me — id: `about-facts`
 
 **Content:** subtitle "Interesting facts about me", a numbered list of facts:
 > 1. I like to gather all the survey data and get my ducks in a row before designing the UX flow.
@@ -42,7 +59,7 @@ plus a quote below the list, in handwritten font (same `font-marck` treatment as
 - **1024:** Same two-column layout as 768.
 - **1440:** Same two-column layout as 768.
 
-### 4. Call to action — id: `about-cta`
+### 5. Call to action — id: `about-cta`
 
 **Content:** "If you'd like to talk through your project and figure out together what you're trying to achieve, I'd love to hear from you.", "Write me" button → `/contact`.
 - **375:** Button stretches to the full screen width (a width change, not a size/state change) via `className="w-full md:w-auto"` on `Button` — no new component prop needed (same technique already used on the homepage Hero's button).
@@ -54,13 +71,14 @@ plus a quote below the list, in handwritten font (same `font-marck` treatment as
 |---|---|---|---|
 | 1 | Introduction | Same grid pattern as [src/components/sections/About.tsx](../src/components/sections/About.tsx) (3-column at `lg`+, stacked below `lg`), with narrower subtitle column / wider greeting+text/photo columns; raw `<Image>` (`aspect-figure`), `<h1>`/`<h2>`/`<p>` (page layout, fine per CLAUDE) | Matches the system well — same component pattern as the homepage About section, just different column proportions and an added centered page title. |
 | 2 | Experience | Raw `<h2>`/`<p>`, plain `<a>`×2 for the "LinkedIn"/"Behance" links (page layout, fine per CLAUDE) | Resolved the earlier "text width limited" TBD by switching to a `grid-cols-5` share (same approach as Introduction) instead of a width token — no new token needed. |
-| 3 | Interesting facts about me | Same grid pattern as Experience; raw `<h2>`, `<ol>` for the numbered list, `<p>` in `font-marck`/`text-heading` for the quote; `bg-surface`/`rounded-card` panel (page layout, fine per CLAUDE) | Matches the system well — `surface` token now has a real usage on the live page (previously "suggested — not yet used", see [src/stories/Tokens.mdx](../src/stories/Tokens.mdx)). |
-| 4 | Call to action | [Button.tsx](../src/components/Button.tsx) (`main`), raw `<p>` | None — the 375 full-width state uses `className="w-full md:w-auto"` directly, no new `Button` prop required. |
+| 3 | Tools | Same grid pattern as Experience; raw `<h2>`, `<ul>` for the tool list (page layout, fine per CLAUDE) | Matches the system well — same two-column pattern as Experience, reusing `ScrollReveal`'s `items` role for the list. |
+| 4 | Interesting facts about me | Same grid pattern as Experience; raw `<h2>`, `<ol>` for the numbered list, `<p>` in `font-marck`/`text-heading` for the quote; `bg-surface`/`rounded-card` panel (page layout, fine per CLAUDE) | Matches the system well — `surface` token now has a real usage on the live page (previously "suggested — not yet used", see [src/stories/Tokens.mdx](../src/stories/Tokens.mdx)). |
+| 5 | Call to action | [Button.tsx](../src/components/Button.tsx) (`main`), raw `<p>` | None — the 375 full-width state uses `className="w-full md:w-auto"` directly, no new `Button` prop required. |
 
 ## Comments
 
 **Missing ids / missing or ambiguous behavior**
-- All four sections have ids (`about-intro`, `about-experience`, `about-facts`, `about-cta`) — none missing.
+- All five sections have ids (`about-intro`, `about-experience`, `about-tools`, `about-facts`, `about-cta`) — none missing.
 - The earlier "text width limited (TBD)" items for Experience/Facts are resolved: both use a `grid-cols-5` column share (matching Introduction's grid) rather than a dedicated width token.
 
 **System gaps**
