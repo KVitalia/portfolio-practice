@@ -47,6 +47,14 @@ Each has a Storybook story (Controls panel) and a docs page under **Components**
 - Page sections ([Header](src/components/sections/Header.tsx), [Hero](src/components/sections/Hero.tsx), [About](src/components/sections/About.tsx), [Works](src/components/sections/Works.tsx), [Services](src/components/sections/Services.tsx), [Contacts](src/components/sections/Contacts.tsx), [Footer](src/components/sections/Footer.tsx)) compose the above components; `Header`/`Footer` render in [src/app/(site)/layout.tsx](src/app/(site)/layout.tsx) (every site page), the rest on [src/app/(site)/page.tsx](src/app/(site)/page.tsx) (homepage only) — they are page layout, not reusable design-system components, so they don't get their own Storybook story.
 - Same for the About page's sections ([AboutIntro](src/components/sections/AboutIntro.tsx), [AboutExperience](src/components/sections/AboutExperience.tsx), [AboutFacts](src/components/sections/AboutFacts.tsx), [AboutCta](src/components/sections/AboutCta.tsx)), rendered on [src/app/(site)/about/page.tsx](src/app/(site)/about/page.tsx) — see [docs/about.md](docs/about.md) for their ids, content, and responsive behavior.
 
+## Animations
+
+- GSAP (`gsap` + `@gsap/react`) is the animation library — scroll-triggered reveals (blocks appearing on scroll, staggered `WorkCard` entrances) and any future motion.
+- [src/lib/gsap.ts](src/lib/gsap.ts) is the single setup point: it registers the `useGSAP` and `ScrollTrigger` plugins once. Always import `gsap`/`useGSAP`/`ScrollTrigger` from there, never straight from `gsap`/`@gsap/react` — that way registration can't be skipped or duplicated.
+- GSAP only runs client-side. Sections are Server Components by default (see Components above), so actual animation code lives in a small `"use client"` piece — either a thin client wrapper around the part of a section that animates, or a reusable hook in `src/hooks/` (e.g. a scroll-reveal hook) called from inside one. The surrounding section stays a Server Component; only the animated piece opts into `"use client"`.
+- Use the `useGSAP()` hook (not raw `useEffect`) with a `scope` ref, so selectors stay scoped to the animated element and cleanup (reverting tweens/ScrollTriggers) happens automatically on unmount.
+- No animation is wired up yet — this just establishes where it will live.
+
 ## Rules
 
 - Colors, text sizes, radii, and image proportions only from `@theme` tokens — no hex/rgb, no Tailwind standard-palette classes (`bg-blue-600`, `text-white`, `text-sm`).
