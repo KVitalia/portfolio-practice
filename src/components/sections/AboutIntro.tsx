@@ -3,6 +3,7 @@ import photo from "@/assets/photo.png";
 import { AnimatedWords } from "../AnimatedWords";
 import { FirstScreenReveal } from "../FirstScreenReveal";
 import { PixelGrid } from "../PixelGrid";
+import { HANDWRITTEN_CLIP_HIDDEN } from "@/lib/handwrittenClip";
 
 export function AboutIntro() {
   return (
@@ -24,7 +25,7 @@ export function AboutIntro() {
             <p
               data-reveal="handwritten"
               className="inline-block font-marck text-heading font-normal text-accent"
-              style={{ clipPath: "inset(0 100% 0 0)" }}
+              style={{ clipPath: HANDWRITTEN_CLIP_HIDDEN }}
             >
               Hi, I am Vitalia Kumeska
             </p>

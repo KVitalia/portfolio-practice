@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { HANDWRITTEN_CLIP_VISIBLE } from "@/lib/handwrittenClip";
 
 type RevealRole = "line" | "title" | "text" | "items" | "buttons" | "photo" | "handwritten";
 
@@ -35,7 +36,8 @@ const SLOT_START_TIMES: Record<RevealRole, number> = {
  * - `data-reveal="handwritten"` (a signature or other short `font-marck`
  *   script text): wipes left-to-right via `clip-path` instead of fading, as
  *   if being written in the moment — needs `inline-block` and the hidden
- *   state `style={{ clipPath: "inset(0 100% 0 0)" }}` in the server markup.
+ *   state `style={{ clipPath: HANDWRITTEN_CLIP_HIDDEN }}` (from
+ *   `@/lib/handwrittenClip`) in the server markup.
  *
  * Each element's own tween lasts 0.5–0.8s. Everything must already be hidden
  * in the server-rendered markup so nothing flashes before it scrolls into
@@ -67,7 +69,7 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>() {
         if (buttons.length) gsap.set(buttons, { opacity: 1, y: 0 });
         itemGroups.forEach((group) => gsap.set(group.children, { opacity: 1 }));
         if (pixels.length) gsap.set(pixels, { display: "none" });
-        if (handwritten.length) gsap.set(handwritten, { clipPath: "inset(0 0% 0 0)" });
+        if (handwritten.length) gsap.set(handwritten, { clipPath: HANDWRITTEN_CLIP_VISIBLE });
         return;
       }
 
@@ -99,7 +101,7 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>() {
         );
       }
       if (handwritten.length) {
-        tl.to(handwritten, { clipPath: "inset(0 0% 0 0)", duration: 1, ease: "power1.inOut" }, SLOT_START_TIMES.handwritten);
+        tl.to(handwritten, { clipPath: HANDWRITTEN_CLIP_VISIBLE, duration: 1, ease: "power1.inOut" }, SLOT_START_TIMES.handwritten);
       }
     },
     { scope },

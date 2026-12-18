@@ -4,6 +4,7 @@ import photo from "@/assets/photo-me-with-bg.png";
 import { AnimatedWords } from "../AnimatedWords";
 import { ScrollReveal } from "../ScrollReveal";
 import { PixelGrid } from "../PixelGrid";
+import { HANDWRITTEN_CLIP_HIDDEN } from "@/lib/handwrittenClip";
 
 export function About() {
   return (
@@ -38,7 +39,7 @@ export function About() {
           <p
             data-reveal="handwritten"
             className="mt-2 inline-block -rotate-7 self-end font-marck text-heading font-normal text-accent"
-            style={{ clipPath: "inset(0 100% 0 0)" }}
+            style={{ clipPath: HANDWRITTEN_CLIP_HIDDEN }}
           >
             Vitalia K.
           </p>

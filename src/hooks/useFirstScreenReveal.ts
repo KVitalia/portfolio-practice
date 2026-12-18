@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { HANDWRITTEN_CLIP_VISIBLE } from "@/lib/handwrittenClip";
 
 export type FirstScreenRevealRole = "label" | "title" | "text" | "buttons" | "photo" | "handwritten";
 
@@ -30,10 +31,11 @@ const SLOT_START_TIMES = [0, 0.15, 0.55, 0.85, 0.95, 1.1];
  * `data-reveal="handwritten"` is a distinct, slower reveal for a short piece
  * of `font-marck` script text (a signature, a handwritten-style greeting):
  * instead of fading, it wipes left-to-right via `clip-path` (`inline-block`
- * on the element, inline `style={{ clipPath: "inset(0 100% 0 0)" }}` as its
- * hidden server-rendered state), reading as if it were being written in the
- * moment rather than just appearing. Not in `DEFAULT_ORDER` — opt in by
- * adding it explicitly to a page's `order` array (typically last).
+ * on the element, inline `style={{ clipPath: HANDWRITTEN_CLIP_HIDDEN }}` as
+ * its hidden server-rendered state — see `useScrollReveal.ts`), reading as
+ * if it were being written in the moment rather than just appearing. Not in
+ * `DEFAULT_ORDER` — opt in by adding it explicitly to a page's `order` array
+ * (typically last).
  */
 export function useFirstScreenReveal<T extends HTMLElement = HTMLDivElement>(
   order: FirstScreenRevealRole[] = DEFAULT_ORDER,
@@ -60,7 +62,7 @@ export function useFirstScreenReveal<T extends HTMLElement = HTMLDivElement>(
         if (groups.text.length) gsap.set(groups.text, { opacity: 1, y: 0 });
         if (groups.buttons.length) gsap.set(groups.buttons, { opacity: 1, y: 0 });
         if (groups.photo.length) gsap.set(groups.photo, { display: "none" });
-        if (groups.handwritten.length) gsap.set(groups.handwritten, { clipPath: "inset(0 0% 0 0)" });
+        if (groups.handwritten.length) gsap.set(groups.handwritten, { clipPath: HANDWRITTEN_CLIP_VISIBLE });
         return;
       }
 
@@ -93,7 +95,7 @@ export function useFirstScreenReveal<T extends HTMLElement = HTMLDivElement>(
             tl.to(elements, { display: "none", duration: 0, stagger: { amount: 0.3, from: "random" } }, at);
             break;
           case "handwritten":
-            tl.to(elements, { clipPath: "inset(0 0% 0 0)", duration: 1, ease: "power1.inOut" }, at);
+            tl.to(elements, { clipPath: HANDWRITTEN_CLIP_VISIBLE, duration: 1, ease: "power1.inOut" }, at);
             break;
         }
       });
